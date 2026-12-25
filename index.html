@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДОСЬЕ №013</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: #050505;
+    color: #d00000;
+    font-family: "Courier New", monospace;
+    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px red;
+}
+
+h2 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+p { line-height: 1.6; }
+
+button {
+    padding: 14px 22px;
+    margin: 10px;
+    background: transparent;
+    border: 1px solid red;
+    color: #ff2222;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+
+}
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 20px auto;
+    padding: 13px;
+    background: #101010;
+    border: 1px solid #850000;
+    color: #ff3333;
+    text-align: center;
+    font-family: inherit;
+    font-size: 18px;
+}
+
+.hidden { display: none !important; }
+
+.message {
+    min-height: 25px;
+    color: #ff3333;
+}
+
+.hint {
+    margin-top: 45px;
+    color: #333;
+    font-size: 10px;
+}
+#screamer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: black;
+    color: red;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.scary-face {
+    font-size: clamp(35px, 10vw, 75px);
+    text-shadow: 0 0 20px red;
+    animation: glitch 0.15s infinite;
+}
+
+.noise {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,0,0,0.12) 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+}
+
+@keyframes glitch {
+    0% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    100% { transform: translateX(-3px); }
+}
+#screamer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: black;
+    animation: horrorFlash 0.12s infinite;
+}
+
+#screamer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255, 0, 0, 0.2) 2px,
+        transparent 4px
+    );
+    animation: noiseFlash 0.2s infinite;
+}
+
+@keyframes horrorFlash {
+    0%, 100% { background: black; }
+    50% { background: #240000; }
+}
+
+@keyframes noiseFlash {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.1; }
+}
+#investigation:not(.hidden) {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 25px;
+}
+
+#investigation h1,
+#investigation p {
+    text-align: center;
+    max-width: 600px;
+}
+
+#investigation .message {
+    max-width: 500px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start">
+    <h1>ДОСЬЕ №013</h1>
+    <p>СЕКРЕТНЫЙ АРХИВ</p>
+    <p>ДОСТУП К ИНФОРМАЦИИ ОГРАНИЧЕН</p>
+    <button id="open">ОТКРЫТЬ ДОСЬЕ</button>
+</div>
+
+<div id="gender" class="hidden">
+    <h1>ВЫБЕРИТЕ ПОЛ</h1>
+    <button id="male">МУЖСКОЙ</button>
+    <button id="female">ЖЕНСКИЙ</button>
+    <p id="genderMessage" class="message"></p>
+</div>
+
+<div id="captcha" class="hidden">
+    <h2 id="question">ВВЕДИТЕ ПОЛНОСТЬЮ СВОЮ ДАТУ РОЖДЕНИЯ.</h2>
+    <p id="example">Например: 06.07.1967</p>
+
+    <input id="answer" type="text"
+           placeholder="ДД.ММ.ГГГГ" maxlength="10">
+
+    <button id="confirm">ПОДТВЕРДИТЬ</button>
+    <p id="error" class="message"></p>
+
+    <p id="hint" class="hint hidden">
+        пиши че угодно, я сам не знаю
+    </p>
+</div>
+
+<div id="confirmed" class="hidden">
+    <h1>ЛИЧНОСТЬ ПОДТВЕРЖДЕНА</h1>
+    <p>ДОСТУП РАЗРЕШЁН</p>
+    <p class="hint">ОБЪЕКТ №013 УСПЕШНО ИДЕНТИФИЦИРОВАН</p>
+    <button id="continue">ПРОДОЛЖИТЬ</button>
+</div>
+
+</div>
+<div id="screamer" class="hidden">
+    <div class="noise"></div>
+    
+</div><div id="investigation" class="hidden">
+    <h1>СОЕДИНЕНИЕ ВОССТАНОВЛЕНО</h1>
+
+    <p>НЕИЗВЕСТНЫЙ ПОЛЬЗОВАТЕЛЬ ПЫТАЕТСЯ УСТАНОВИТЬ СВЯЗЬ...</p>
+
+    <div class="message">
+        <p>НЕИЗВЕСТНЫЙ:</p>
+        <p>ты всё-таки открыл это дело.</p>
+        <p>объект №013 — не тот, кем кажется.</p>
+        <p>НЕ ПОЗВОЛЯЙ ИМ УЗНАТЬ, ЧТО ТЫ ЗДЕСЬ.</p>
+    </div>
+
+    <button id="investigationNext">ПРОДОЛЖИТЬ</button>
+</div>
+<script>
+const startScreen = document.getElementById("start");
+const genderScreen = document.getElementById("gender");
+const captchaScreen = document.getElementById("captcha");
+const confirmedScreen = document.getElementById("confirmed");
+
+const answer = document.getElementById("answer");
+const error = document.getElementById("error");
+function playScreamerSound() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+
+    const ctx = new Audio();
+    const oscillator = ctx.createOscillator();
+    const volume = ctx.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(180, ctx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1);
+
+    volume.gain.setValueAtTime(0.0001, ctx.currentTime);
+    volume.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
+    volume.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+
+    oscillator.connect(volume);
+    volume.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 1.2);
+    oscillator.onended = () => ctx.close();
+}
+let step = 1;
+
+function showScreen(screen) {
+    startScreen.classList.add("hidden");
+    genderScreen.classList.add("hidden");
+    captchaScreen.classList.add("hidden");
+    confirmedScreen.classList.add("hidden");
+
+   document.getElementById("screamer").classList.add("hidden");
+document.getElementById("investigation").classList.add("hidden"); screen.classList.remove("hidden");
+}
+
+document.getElementById("open").addEventListener("click", function() {
+    showScreen(genderScreen);
+});
+
+document.getElementById("male").onclick = function() {
+    showScreen(captchaScreen);
+};
+
+document.getElementById("female").onclick = function() {
+    document.getElementById("genderMessage").textContent =
+        "ТЫ ЧЁ ИШАК?";
+};
+
+document.getElementById("confirm").onclick = function() {
+    const value = answer.value.trim();
+
+    if (step === 1) {
+        if (value !=="26.05.2013"){
+            error.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
+            return;
+        }
+
+        step = 2;
+        document.getElementById("question").textContent =
+            "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
+
+        answer.value = "";
+        error.textContent = "";
+        answer.focus();
+        return;
+    }
+
+    if (step === 2) {
+        if (value !=="12.08.2014"){
+            error.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+            return;
+        }
+
+        step = 3;
+        document.getElementById("question").textContent =
+            "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
+document.getElementById("hint").classList.remove("hidden");
+
+        answer.value = "";
+        error.textContent = "";
+        answer.focus();
+        return;
+    }
+
+    if (step === 3) {
+        if (value === "") {
+            error.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
+            return;
+        }
+
+        showScreen(confirmedScreen);
+    }
+};
+document.getElementById("continue").onclick = function() {
+    showScreen(document.getElementById("screamer"));
+
+    setTimeout(function() {
+        showScreen(document.getElementById("investigation"));
+    }, 2500);
+};
+function playScreamerSound() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+
+    const ctx = new Aud
+    ctx.resume();
+
+    const master = ctx.createGain();
+    master.gain.value = 0.16;
+    master.connect(ctx.destination);
+
+    // низкий удар
+    const bass = ctx.createOscillator();
+    const bassGain = ctx.createGain();
+
+    bass.type = "sine";
+    bass.frequency.setValueAtTime(110, ctx.currentTime);
+    bass.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.8);
+
+    bassGain.gain.setValueAtTime(0.8, ctx.currentTime);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+
+    bass.connect(bassGain);
+    bassGain.connect(master);
+
+    // металлический скрежет
+    const metal = ctx.createOscillator();
+    const metalGain = ctx.createGain();
+
+    metal.type = "sawtooth";
+    metal.frequency.setValueAtTime(1200, ctx.currentTime);
+    metal.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.7);
+
+    metalGain.gain.setValueAtTime(0.35, ctx.currentTime);
+    metalGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+
+    metal.connect(metalGain);
+    metalGain.connect(master);
+
+    bass.start();
+    metal.start();
+
+    bass.stop(ctx.currentTime + 0.9);
+    metal.stop(ctx.currentTime + 0.7);
+
+    setTimeout(() => ctx.close(), 1200);
+}
+  
+</script>
+
+</body>
+</html>
