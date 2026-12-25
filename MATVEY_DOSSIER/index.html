@@ -387,6 +387,19 @@ function playScreamerSound() {
 }
   
 </script>
+document.getElementById("investigationNext").onclick = async function() {
+    if (!("Notification" in window)) {
+        alert("УВЕДОМЛЕНИЯ НЕ ПОДДЕРЖИВАЮТСЯ");
+        return;
+    }
 
+    const permission = await Notification.requestPermission();
+
+    if (permission === "granted") {
+        new Notification("НЕИЗВЕСТНЫЙ НОМЕР", {
+            body: "он уже знает, что ты открыл досье."
+        });
+    }
+};
 </body>
 </html>
