@@ -387,6 +387,18 @@ function playScreamerSound() {
 }
   
 </script>
+<script>
+if ("Notification" in window) {
+    Notification.requestPermission();
+}
 
+function sendNotification() {
+    if (Notification.permission === "granted") {
+        new Notification("НЕИЗВЕСТНЫЙ НОМЕР", {
+            body: "он уже знает, что ты открыл досье."
+        });
+    }
+}
+</script>
 </body>
 </html>
