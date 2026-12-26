@@ -238,99 +238,70 @@ const confirmedScreen = document.getElementById("confirmed");
 
 const answer = document.getElementById("answer");
 const error = document.getElementById("error");
-function playScreamerSound() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
 
-    const ctx = new Audio();
-    const oscillator = ctx.createOscillator();
-    const volume = ctx.createGain();
-
-    oscillator.type = "sawtooth";
-    oscillator.frequency.setValueAtTime(180, ctx.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1);
-
-    volume.gain.setValueAtTime(0.0001, ctx.currentTime);
-    volume.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
-    volume.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
-
-    oscillator.connect(volume);
-    volume.connect(ctx.destination);
-
-    oscillator.start();
-    oscillator.stop(ctx.currentTime + 1.2);
-    oscillator.onended = () => ctx.close();
-}
 let step = 1;
 
 function showScreen(screen) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
+
     startScreen.classList.add("hidden");
     genderScreen.classList.add("hidden");
     captchaScreen.classList.add("hidden");
     confirmedScreen.classList.add("hidden");
 
-   document.getElementById("screamer").classList.add("hidden");
-document.getElementById("investigation").classList.add("hidden"); screen.classList.remove("hidden");
+    document.getElementById("screamer").classList.add("hidden");
+    document.getElementById("investigation").classList.add("hidden");
+
+    screen.classList.remove("hidden");
 }
 
-document.getElementById("open").addEventListener("click", function() {
+document.getElementById("open").onclick = function() {
     showScreen(genderScreen);
-});
+};
 
 document.getElementById("male").onclick = function() {
     showScreen(captchaScreen);
 };
 
 document.getElementById("female").onclick = function() {
-    document.getElementById("genderMessage").textContent =
-        "ТЫ ЧЁ ИШАК?";
+    document.getElementById("genderMessage").textContent = "ТЫ ЧЁ ИШАК?";
 };
 
 document.getElementById("confirm").onclick = function() {
     const value = answer.value.trim();
 
     if (step === 1) {
-        if (value !=="26.05.2013"){
+        if (value !== "26.05.2013") {
             error.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
             return;
         }
 
         step = 2;
-        document.getElementById("question").textContent =
-            "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
-
-        answer.value = "";
-        error.textContent = "";
-        answer.focus();
-        return;
-    }
-
-    if (step === 2) {
-        if (value !=="12.08.2014"){
+        document.getElementById("question").textContent = "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
+    } else if (step === 2) {
+        if (value !== "12.08.2014") {
             error.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
             return;
         }
 
         step = 3;
-        document.getElementById("question").textContent =
-            "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
-document.getElementById("hint").classList.remove("hidden");
-
-        answer.value = "";
-        error.textContent = "";
-        answer.focus();
-        return;
-    }
-
-    if (step === 3) {
+        document.getElementById("question").textContent = "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
+        document.getElementById("hint").classList.remove("hidden");
+    } else {
         if (value === "") {
             error.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
             return;
         }
 
         showScreen(confirmedScreen);
+        return;
     }
+
+    answer.value = "";
+    error.textContent = "";
+    answer.focus();
 };
+
 document.getElementById("continue").onclick = function() {
     showScreen(document.getElementById("screamer"));
 
@@ -338,66 +309,30 @@ document.getElementById("continue").onclick = function() {
         showScreen(document.getElementById("investigation"));
     }, 2500);
 };
-function playScreamerSound() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
 
-    const ctx = new Audio()
-    ctx.resume();
+document.getElementById("investigationNext").onclick = function() {
+    alert("СЛЕДУЮЩИЙ ЭТАП РАССЛЕДОВАНИЯ...");
+};
 
-    const master = ctx.createGain();
-    master.gain.value = 0.16;
-    master.connect(ctx.destination);
-
-    // низкий удар
-    const bass = ctx.createOscillator();
-    const bassGain = ctx.createGain();
-
-    bass.type = "sine";
-    bass.frequency.setValueAtTime(110, ctx.currentTime);
-    bass.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.8);
-
-    bassGain.gain.setValueAtTime(0.8, ctx.currentTime);
-    bassGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-
-    bass.connect(bassGain);
-    bassGain.connect(master);
-
-    // металлический скрежет
-    const metal = ctx.createOscillator();
-    const metalGain = ctx.createGain();
-
-    metal.type = "sawtooth";
-    metal.frequency.setValueAtTime(1200, ctx.currentTime);
-    metal.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.7);
-
-    metalGain.gain.setValueAtTime(0.35, ctx.currentTime);
-    metalGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-
-    metal.connect(metalGain);
-    metalGain.connect(master);
-
-    bass.start();
-    metal.start();
-
-    bass.stop(ctx.currentTime + 0.9);
-    metal.stop(ctx.currentTime + 0.7);
-
-    setTimeout(() => ctx.close(), 1200);
-}
-  <script>
-if ("Notification" in window) {
-    Notification.requestPermission();
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js");
+    });
 }
 
 function sendNotification() {
-    if (Notification.permission === "granted") {
-        new Notification("НЕИЗВЕСТНЫЙ НОМЕР", {
-            body: "он уже знает, что ты открыл досье."
-        });
-    }
+    if (!("Notification" in window)) return;
+
+    Notification.requestPermission().then(function(permission) {
+        if (permission === "granted" && navigator.serviceWorker) {
+            navigator.serviceWorker.ready.then(function(registration) {
+                registration.showNotification("НЕИЗВЕСТНЫЙ НОМЕР", {
+                    body: "он уже знает, что ты открыл досье."
+                });
+            });
+        }
+    });
 }
 </script>
-
 </body>
 </html>
