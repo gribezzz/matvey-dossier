@@ -231,7 +231,7 @@ input {
     <button id="investigationNext">ПРОДОЛЖИТЬ</button>
 </div>
 <script>
-const startScreen = document.getElementById("start");
+[27.12.2026 1:42] саша: const startScreen = document.getElementById("start");
 const genderScreen = document.getElementById("gender");
 const captchaScreen = document.getElementById("captcha");
 const confirmedScreen = document.getElementById("confirmed");
@@ -242,13 +242,10 @@ const error = document.getElementById("error");
 let step = 1;
 
 function showScreen(screen) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
-
     startScreen.classList.add("hidden");
     genderScreen.classList.add("hidden");
     captchaScreen.classList.add("hidden");
     confirmedScreen.classList.add("hidden");
-
     document.getElementById("screamer").classList.add("hidden");
     document.getElementById("investigation").classList.add("hidden");
 
@@ -278,6 +275,7 @@ document.getElementById("confirm").onclick = function() {
 
         step = 2;
         document.getElementById("question").textContent = "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
+
     } else if (step === 2) {
         if (value !== "12.08.2014") {
             error.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
@@ -287,6 +285,7 @@ document.getElementById("confirm").onclick = function() {
         step = 3;
         document.getElementById("question").textContent = "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
         document.getElementById("hint").classList.remove("hidden");
+
     } else {
         if (value === "") {
             error.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
@@ -310,10 +309,6 @@ document.getElementById("continue").onclick = function() {
     }, 2500);
 };
 
-document.getElementById("investigationNext").onclick = function() {
-    alert("СЛЕДУЮЩИЙ ЭТАП РАССЛЕДОВАНИЯ...");
-};
-
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
         navigator.serviceWorker.register("./service-worker.js");
@@ -333,13 +328,14 @@ function sendNotification() {
         }
     });
 }
-    document.getElementById("investigationNext").addEventListener("click", function() {
+
+document.getElementById("investigationNext").onclick = function() {
     document.getElementById("investigation").classList.add("hidden");
 
     const file = document.createElement("div");
     file.id = "secretFile";
 
-    file.innerHTML =`
+    file.innerHTML = 
         <h1>ОБНАРУЖЕН ФАЙЛ</h1>
         <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
         <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
@@ -349,29 +345,28 @@ function sendNotification() {
         <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
         <button id="checkSecret">РАСШИФРОВАТЬ</button>
         <p id="secretError"></p>
-    `;
+    ;
 
-  file.style.position = "fixed";
-file.style.inset = "0";
-file.style.background = "black";
-file.style.color = "#d00000";
-file.style.fontFamily = "Courier New, monospace";
-file.style.textAlign = "center";
-file.style.padding = "40px 20px";
-file.style.zIndex = "10000";
+    file.style.position = "fixed";
+    file.style.inset = "0";
+    file.style.background = "black";
+    file.style.color = "#d00000";
+    file.style.fontFamily = "Courier New, monospace";
+    file.style.textAlign = "center";
+    file.style.padding = "40px 20px";
+    file.style.zIndex = "10000";
 
     document.body.appendChild(file);
 
-    document.getElementById("checkSecret").addEventListener("click", function() {
-        const answer = document.getElementById("secretAnswer").value.trim().toLowerCase();
-
-        if (answer === "тень") {
+    document.getElementById("checkSecret").onclick = function() {
+        const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
+[27.12.2026 1:42] саша: if (secretAnswer === "тень") {
             document.getElementById("secretError").textContent = "ФАЙЛ РАСШИФРОВАН...";
         } else {
             document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
         }
-    });
-});
+    };
+};
 </script>
 </body>
 </html>
