@@ -353,7 +353,9 @@ document.getElementById("investigationNext").onclick = function() {
    file.style.position = "fixed";
 file.style.inset = "0";
 file.style.height = "100dvh";
-file.style.overflowY = "auto";
+file.style.overflowY = "scroll";
+file.style.touchAction = "pan-y";
+file.style.maxHeight = "100dvh";
 file.style.overflowX = "hidden";
 file.style.boxSizing = "border-box";
 file.style.webkitOverflowScrolling = "touch";
@@ -367,6 +369,7 @@ file.style.background = "black";
     file.style.zIndex = "10000";
 
     document.body.appendChild(file);
+    document.body.style.overflow = "hidden";
 
     document.getElementById("checkSecret").onclick = function() {
         const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
