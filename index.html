@@ -342,7 +342,7 @@ function playScreamerSound() {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
 
-    const ctx = new Aud
+    const ctx = new Audio()
     ctx.resume();
 
     const master = ctx.createGain();
