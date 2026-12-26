@@ -333,6 +333,47 @@ function sendNotification() {
         }
     });
 }
+    document.getElementById("investigationNext").addEventListener("click", function() {
+    document.getElementById("investigation").classList.add("hidden");
+
+    const file = document.createElement("div");
+    file.id = "secretFile";
+
+    file.innerHTML = 
+        <h1>ОБНАРУЖЕН ФАЙЛ</h1>
+        <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
+        <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
+        <p>ДОСТУП ЗАБЛОКИРОВАН</p>
+        <p>ЧТОБЫ ОТКРЫТЬ ФАЙЛ, РЕШИ ЗАГАДКУ:</p>
+        <h2>Я ВСЕГДА РЯДОМ, НО МЕНЯ НЕ ВИДНО.</h2>
+        <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
+        <button id="checkSecret">РАСШИФРОВАТЬ</button>
+        <p id="secretError"></p>
+    ;
+
+    file.style.cssText = 
+        position: fixed;
+        inset: 0;
+        background: black;
+        color: #d00000;
+        font-family: Courier New, monospace;
+        text-align: center;
+        padding: 40px 20px;
+        z-index: 10000;
+    ;
+
+    document.body.appendChild(file);
+
+    document.getElementById("checkSecret").addEventListener("click", function() {
+        const answer = document.getElementById("secretAnswer").value.trim().toLowerCase();
+
+        if (answer === "тень") {
+            document.getElementById("secretError").textContent = "ФАЙЛ РАСШИФРОВАН...";
+        } else {
+            document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
+        }
+    });
+});
 </script>
 </body>
 </html>
