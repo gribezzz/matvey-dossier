@@ -339,7 +339,7 @@ function sendNotification() {
     const file = document.createElement("div");
     file.id = "secretFile";
 
-    file.innerHTML = 
+    file.innerHTML = `
         <h1>ОБНАРУЖЕН ФАЙЛ</h1>
         <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
         <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
@@ -349,7 +349,7 @@ function sendNotification() {
         <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
         <button id="checkSecret">РАСШИФРОВАТЬ</button>
         <p id="secretError"></p>
-    ;
+    ;`
 
     file.style.cssText = 
         position: fixed;
