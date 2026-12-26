@@ -351,16 +351,14 @@ function sendNotification() {
         <p id="secretError"></p>
     `;
 
-   file.style.cssText =`
-    position: fixed;
-    inset: 0;
-    background: black;
-    color: #d00000;
-    font-family: Courier New, monospace;
-    text-align: center;
-    padding: 40px 20px;
-    z-index: 10000;
-;
+  file.style.position = "fixed";
+file.style.inset = "0";
+file.style.background = "black";
+file.style.color = "#d00000";
+file.style.fontFamily = "Courier New, monospace";
+file.style.textAlign = "center";
+file.style.padding = "40px 20px";
+file.style.zIndex = "10000";
 
     document.body.appendChild(file);
 
