@@ -309,11 +309,7 @@ document.getElementById("continue").onclick = function() {
     }, 2500);
 };
 
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./service-worker.js");
-    });
-}
+    
 
 function sendNotification() {
     if (!("Notification" in window)) return;
