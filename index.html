@@ -335,7 +335,7 @@ document.getElementById("investigationNext").onclick = function() {
     const file = document.createElement("div");
     file.id = "secretFile";
 
-    file.innerHTML = 
+    file.innerHTML =`
         <h1>ОБНАРУЖЕН ФАЙЛ</h1>
         <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
         <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
@@ -345,7 +345,7 @@ document.getElementById("investigationNext").onclick = function() {
         <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
         <button id="checkSecret">РАСШИФРОВАТЬ</button>
         <p id="secretError"></p>
-    ;
+    `;
 
     file.style.position = "fixed";
     file.style.inset = "0";
@@ -360,7 +360,7 @@ document.getElementById("investigationNext").onclick = function() {
 
     document.getElementById("checkSecret").onclick = function() {
         const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
-[27.12.2026 1:42] саша: if (secretAnswer === "тень") {
+if (secretAnswer === "тень") {
             document.getElementById("secretError").textContent = "ФАЙЛ РАСШИФРОВАН...";
         } else {
             document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
