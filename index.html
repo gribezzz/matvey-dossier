@@ -350,9 +350,16 @@ document.getElementById("investigationNext").onclick = function() {
         <p id="secretError"></p>
     `;
 
-    file.style.position = "fixed";
-    file.style.inset = "0";
-    file.style.background = "black";
+   file.style.position = "fixed";
+file.style.inset = "0";
+file.style.height = "100dvh";
+file.style.overflowY = "auto";
+file.style.overflowX = "hidden";
+file.style.boxSizing = "border-box";
+file.style.webkitOverflowScrolling = "touch";
+file.style.paddingBottom = "60px";
+
+file.style.background = "black";
     file.style.color = "#d00000";
     file.style.fontFamily = "Courier New, monospace";
     file.style.textAlign = "center";
