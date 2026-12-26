@@ -337,7 +337,14 @@ document.getElementById("investigationNext").onclick = function() {
         <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
         <p>ДОСТУП ЗАБЛОКИРОВАН</p>
         <p>ЧТОБЫ ОТКРЫТЬ ФАЙЛ, РЕШИ ЗАГАДКУ:</p>
-        <h2>Я ВСЕГДА РЯДОМ, НО МЕНЯ НЕ ВИДНО.</h2>
+       <h2>
+В АРХИВЕ ОБНАРУЖЕНО МЕСТО, КОТОРОЕ НЕ ОТМЕЧЕНО НИ НА ОДНОЙ КАРТЕ.<br><br>
+ЕГО СУЩЕСТВОВАНИЕ ПОДТВЕРЖДАЮТ ЛИШЬ ПОВТОРЯЮЩИЕСЯ ВИЗИТЫ ДВУХ ОБЪЕКТОВ.<br><br>
+ЗДЕСЬ ВРЕМЯ ИЗМЕРЯЕТСЯ НЕ ЧАСАМИ, А ПАРТИЯМИ.<br><br>
+НЕКОТОРЫЕ СОБЫТИЯ ОСТАЛИСЬ ЗА ПРЕДЕЛАМИ ПРОТОКОЛА.<br><br>
+ОДИН ИЗ ОБЪЕКТОВ ОДНАЖДЫ ПОПЫТАЛСЯ ИЗМЕНИТЬ АТМОСФЕРУ ЗАВЕДЕНИЯ, ИСПОЛЬЗУЯ НАПИТОК, КОТОРЫЙ НЕ ДОЛЖЕН БЫЛ ВЫЗЫВАТЬ ПОДОБНЫХ ПОСЛЕДСТВИЙ.<br><br>
+УКАЖИТЕ КОДОВОЕ НАЗВАНИЕ МЕСТА.
+</h2>
         <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
         <button id="checkSecret">РАСШИФРОВАТЬ</button>
         <p id="secretError"></p>
@@ -356,7 +363,7 @@ document.getElementById("investigationNext").onclick = function() {
 
     document.getElementById("checkSecret").onclick = function() {
         const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
-if (secretAnswer === "тень") {
+if (secretAnswer === "отель") {
             document.getElementById("secretError").textContent = "ФАЙЛ РАСШИФРОВАН...";
         } else {
             document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
