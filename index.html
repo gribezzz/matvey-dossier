@@ -371,14 +371,88 @@ file.style.background = "black";
     document.body.appendChild(file);
     document.body.style.overflow = "hidden";
 
-    document.getElementById("checkSecret").onclick = function() {
-        const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
-if (secretAnswer === "отель") {
-            document.getElementById("secretError").textContent = "ФАЙЛ РАСШИФРОВАН...";
-        } else {
-            document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
+  document.getElementById("checkSecret").onclick = function() {
+    const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
+
+    if (secretAnswer !== "отель") {
+        document.getElementById("secretError").textContent = "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
+        return;
+    }
+
+    file.innerHTML = 
+        <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
+        <p>ЗАПУСК РАСШИФРОВКИ...</p>
+
+        <div style="
+            width: 85%;
+            max-width: 400px;
+            height: 12px;
+            border: 1px solid red;
+            margin: 35px auto 15px;
+        ">
+            <div id="progressBar" style="
+                width: 0%;
+                height: 100%;
+                background: red;
+                transition: width 0.05s linear;
+            "></div>
+        </div>
+
+        <p id="progressText">0%</p>
+        <p id="decryptStatus">ПОДКЛЮЧЕНИЕ К АРХИВУ...</p>
+    ;
+
+    let progress = 0;
+
+    const loading = setInterval(function() {
+        progress++;
+
+        document.getElementById("progressBar").style.width = progress + "%";
+        document.getElementById("progressText").textContent = progress + "%";
+
+        if (progress === 30) {
+            document.getElementById("decryptStatus").textContent = "ПОИСК ЗАПИСЕЙ...";
         }
-    };
+
+        if (progress === 65) {
+            document.getElementById("decryptStatus").textContent = "ОБНАРУЖЕН НЕИЗВЕСТНЫЙ ОБЪЕКТ...";
+        }
+
+        if (progress === 90) {
+            document.getElementById("decryptStatus").textContent = "ЗАВЕРШЕНИЕ РАСШИФРОВКИ...";
+        }
+
+        if (progress >= 100) {
+            clearInterval(loading);
+
+            setTimeout(function() {
+                file.style.background = "#650000";
+
+                setTimeout(function() {
+                    file.style.background = "black";
+
+                    file.innerHTML = 
+                        <h1>SUBJECT_013.log</h1>
+                        <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
+                        <hr style="border-color: #850000; margin: 30px auto; max-width: 400px;">
+
+                        <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
+                        <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
+                        <br>
+                        <h2>НО ЕСТЬ ОДНА ПРОБЛЕМА...</h2>
+                        <br>
+                        <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
+
+                        <p style="margin-top: 60px; color: #550000;">
+                            ЗАПИСЬ №013 ЗАВЕРШЕНА.
+                        </p>
+                    ;
+
+                }, 250);
+
+            }, 500);
+        }
+    }, 35);
 };
 </script>
 </body>
