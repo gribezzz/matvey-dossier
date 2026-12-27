@@ -421,20 +421,23 @@ document.getElementById("checkSecret").onclick = function() {
                 setTimeout(function() {
                     file.style.background = "black";
 
-                    file.innerHTML = `
-                        <h1>SUBJECT_013.log</h1>
-                        <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
-                        <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
-                        <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
-                        <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
-                        <br>
-                        <h2>НО ЕСТЬ ОДНА ПРОБЛЕМА...</h2>
-                        <br>
-                        <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
-                        <p style="margin-top:60px;color:#550000;">
-                            ЗАПИСЬ №013 ЗАВЕРШЕНА.
-                        </p>
-                    `;
+                file.innerHTML = `
+    <h1>SUBJECT_013.log</h1>
+    <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
+    <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
+
+    <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
+    <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
+
+    <h2 style="margin-top:45px;">НО ЕСТЬ ОДНА ПРОБЛЕМА...</h2>
+    <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
+
+    <p style="margin-top:50px;color:#550000;">
+        ОБНАРУЖЕН ДОПОЛНИТЕЛЬНЫЙ ФАЙЛ
+    </p>
+
+    <button id="nextFile">ОТКРЫТЬ MEMORY_013.enc</button>
+`;
 
                 }, 250);
 
