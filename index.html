@@ -371,7 +371,8 @@ file.style.background = "black";
     document.body.appendChild(file);
     document.body.style.overflow = "hidden";
 
- document.getElementById("checkSecret").onclick = function() {
+
+document.getElementById("checkSecret").onclick = function() {
     const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
 
     if (secretAnswer !== "отель") {
@@ -379,7 +380,7 @@ file.style.background = "black";
         return;
     }
 
-    file.innerHTML =` 
+    file.innerHTML = `
         <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
         <p>ЗАПУСК РАСШИФРОВКИ...</p>
 
@@ -420,7 +421,7 @@ file.style.background = "black";
                 setTimeout(function() {
                     file.style.background = "black";
 
-                    file.innerHTML =`
+                    file.innerHTML = `
                         <h1>SUBJECT_013.log</h1>
                         <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
                         <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
@@ -441,6 +442,7 @@ file.style.background = "black";
         }
     }, 35);
 };
+
     
 </script>
 </body>
