@@ -438,7 +438,39 @@ document.getElementById("checkSecret").onclick = function() {
 
     <button id="nextFile">ОТКРЫТЬ MEMORY_013.enc</button>
 `;
+document.getElementById("nextFile").onclick = function() {
+    file.innerHTML = `
+        <h1>MEMORY_013.enc</h1>
+        <p>ЗАПУСК ПОВРЕЖДЁННОГО ФАЙЛА...</p>
+        <hr style="border-color:red;max-width:400px;">
 
+        <h2>ОБНАРУЖЕНЫ ФРАГМЕНТЫ ПАМЯТИ</h2>
+
+        <p>ЗАПИСЬ №001: ДВА ОБЪЕКТА. ОДИН ЖЕЛЕЙНЫЙ МЕДВЕДЬ.</p>
+        <p>ЗАПИСЬ №002: ФРАЗА, КОТОРАЯ НЕ ДОЛЖНА БЫЛА ПОПАСТЬ В АРХИВ.</p>
+        <p>ЗАПИСЬ №003: «ЩА МЕДВЕДЯ ...»</p>
+
+        <h2>ВОССТАНОВИТЕ ПРОПУЩЕННОЕ СЛОВО</h2>
+
+        <input id="memoryAnswer" placeholder="ВВЕДИ СЛОВО">
+        <button id="memoryCheck">ВОССТАНОВИТЬ</button>
+        <p id="memoryError"></p>
+    `;
+
+    document.getElementById("memoryCheck").onclick = function() {
+        const answer = document.getElementById("memoryAnswer").value.trim().toLowerCase();
+
+        if (answer === "переварю") {
+            file.innerHTML = `
+                <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
+                <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
+                <p>НО ПОЧЕМУ ЭТА ЗАПИСЬ БЫЛА УДАЛЕНА?</p>
+            `;
+        } else {
+            document.getElementById("memoryError").textContent = "ОШИБКА. ФРАГМЕНТ НЕ СОВПАДАЕТ.";
+        }
+    };
+};
                 }, 250);
 
             }, 500);
