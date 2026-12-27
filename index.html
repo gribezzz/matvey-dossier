@@ -489,7 +489,42 @@ document.getElementById("houseCheck").onclick = function() {
     const value = document.getElementById("houseAnswer").value
         .trim().toLowerCase().replace(/[?!.]/g, "").replace(/\s+/g, " ");
 
-    if (value === "а может это его дом") {
+   file.innerHTML = `
+    <h1>РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</h1>
+
+    <hr style="border-color:red;max-width:400px;">
+
+    <p>ВСЕ ФРАГМЕНТЫ ПАМЯТИ ВОССТАНОВЛЕНЫ.</p>
+    <p>ОБЪЕКТ №013 УСПЕШНО ИДЕНТИФИЦИРОВАН.</p>
+
+    <br><br>
+
+    <h2>СПАСИБО ЗА СОТРУДНИЧЕСТВО.</h2>
+
+    <p style="margin-top:60px;color:#550000;">
+        СЕАНС ЗАВЕРШЁН.
+    </p>
+
+    <p style="margin-top:30px;color:#222;">
+        Можете закрыть эту страницу.
+    </p>
+`;
+
+setTimeout(function() {
+    file.innerHTML = `
+        <h1 style="color:red;">ОШИБКА</h1>
+
+        <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
+
+        <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
+
+        <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
+
+        <p style="margin-top:60px;">
+            ВЫ НЕ ДОЛЖНЫ БЫЛИ ДОЙТИ ДО ЭТОГО МЕСТА.
+        </p>
+    `;
+}, 12000);
         file.innerHTML = `
             <h1>СОВПАДЕНИЕ ОБНАРУЖЕНО</h1>
             <p>ФРАЗА ВОССТАНОВЛЕНА.</p>
