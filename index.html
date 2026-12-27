@@ -379,7 +379,7 @@ file.style.background = "black";
         return;
     }
 
-    file.innerHTML = 
+    file.innerHTML =` 
         <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
         <p>ЗАПУСК РАСШИФРОВКИ...</p>
 
@@ -389,7 +389,7 @@ file.style.background = "black";
 
         <p id="progressText">0%</p>
         <p id="decryptStatus">ПОДКЛЮЧЕНИЕ К АРХИВУ...</p>
-    ;
+    `;
 
     let progress = 0;
 
@@ -420,7 +420,7 @@ file.style.background = "black";
                 setTimeout(function() {
                     file.style.background = "black";
 
-                    file.innerHTML = 
+                    file.innerHTML =`
                         <h1>SUBJECT_013.log</h1>
                         <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
                         <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
@@ -433,7 +433,7 @@ file.style.background = "black";
                         <p style="margin-top:60px;color:#550000;">
                             ЗАПИСЬ №013 ЗАВЕРШЕНА.
                         </p>
-                    ;
+                    `;
 
                 }, 250);
 
@@ -441,6 +441,7 @@ file.style.background = "black";
         }
     }, 35);
 };
+    
 </script>
 </body>
 </html>
