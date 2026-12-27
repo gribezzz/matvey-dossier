@@ -465,11 +465,42 @@ document.getElementById("nextFile").onclick = function() {
         const answer = document.getElementById("memoryAnswer").value.trim().toLowerCase();
 
         if (answer === "пшик пшик подмышка") {
-            file.innerHTML = `
-                <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
-                <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
-                <p>НО ПОЧЕМУ ЭТА ЗАПИСЬ БЫЛА УДАЛЕНА?</p>
-            `;
+          file.innerHTML = `
+    <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
+    <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
+
+    <hr style="border-color:red;max-width:400px;margin:30px auto;">
+
+    <p>ОБНАРУЖЕНА НОВАЯ ЗАПИСЬ.</p>
+    <p>КАТЕГОРИЯ: НЕИЗВЕСТНОЕ МЕСТО</p>
+
+    <h2>ЗАГАДКА №003</h2>
+
+    <p>ОДНАЖДЫ ОБЪЕКТЫ ОБНАРУЖИЛИ НЕЧТО, ЧТО ВЫГЛЯДЕЛО СОВЕРШЕННО ОБЫЧНО.</p>
+    <p>НО ВОЗНИК ВОПРОС, КОТОРЫЙ ПОЧЕМУ-ТО СТАЛ ВАШЕЙ ЛЮБИМОЙ ФРАЗОЙ.</p>
+    <p>ОНА НАЧИНАЕТСЯ С СОМНЕНИЯ, А ЗАКАНЧИВАЕТСЯ ПРИНАДЛЕЖНОСТЬЮ.</p>
+
+    <input id="houseAnswer" placeholder="ВОССТАНОВИТЕ ФРАЗУ">
+    <button id="houseCheck">ПРОВЕРИТЬ</button>
+    <p id="houseError"></p>
+`;
+
+document.getElementById("houseCheck").onclick = function() {
+    const value = document.getElementById("houseAnswer").value
+        .trim().toLowerCase().replace(/[?!.]/g, "").replace(/\s+/g, " ");
+
+    if (value === "а может это его дом") {
+        file.innerHTML = `
+            <h1>СОВПАДЕНИЕ ОБНАРУЖЕНО</h1>
+            <p>ФРАЗА ВОССТАНОВЛЕНА.</p>
+            <p>ОБЪЕКТ №013 ПОМНИТ СЛИШКОМ МНОГО.</p>
+            <h2>ПОЧЕМУ ВЫ ВСЁ ЕЩЁ ПРОДОЛЖАЕТЕ ИГРАТЬ?</h2>
+        `;
+    } else {
+        document.getElementById("houseError").textContent =
+            "ФРАЗА НЕ СОВПАДАЕТ. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+    }
+};
         } else {
             document.getElementById("memoryError").textContent = "ОШИБКА. ФРАГМЕНТ НЕ СОВПАДАЕТ.";
         }
