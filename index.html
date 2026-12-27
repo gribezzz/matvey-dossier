@@ -519,32 +519,7 @@ document.getElementById("houseCheck").onclick = function() {
     }
 };
 
-setTimeout(function() {
-    file.innerHTML = `
-        <h1 style="color:red;">ОШИБКА</h1>
 
-        <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
-
-        <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
-
-        <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
-
-        <p style="margin-top:60px;">
-            ВЫ НЕ ДОЛЖНЫ БЫЛИ ДОЙТИ ДО ЭТОГО МЕСТА.
-        </p>
-    `;
-}, 12000);
-        file.innerHTML = `
-            <h1>СОВПАДЕНИЕ ОБНАРУЖЕНО</h1>
-            <p>ФРАЗА ВОССТАНОВЛЕНА.</p>
-            <p>ОБЪЕКТ №013 ПОМНИТ СЛИШКОМ МНОГО.</p>
-            <h2>ПОЧЕМУ ВЫ ВСЁ ЕЩЁ ПРОДОЛЖАЕТЕ ИГРАТЬ?</h2>
-        `;
-    } else {
-        document.getElementById("houseError").textContent =
-            "ФРАЗА НЕ СОВПАДАЕТ. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
-    }
-};
         } else {
             document.getElementById("memoryError").textContent = "ОШИБКА. ФРАГМЕНТ НЕ СОВПАДАЕТ.";
         }
