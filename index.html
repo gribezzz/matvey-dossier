@@ -268,7 +268,7 @@ document.getElementById("confirm").onclick = function() {
     const value = answer.value.trim();
 
     if (step === 1) {
-        if (value !== "26.05.2013") {
+        if (value !== "Я") {
             error.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
             return;
         }
@@ -277,7 +277,7 @@ document.getElementById("confirm").onclick = function() {
         document.getElementById("question").textContent = "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
 
     } else if (step === 2) {
-        if (value !== "12.08.2014") {
+        if (value !== "Я") {
             error.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
             return;
         }
