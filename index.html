@@ -371,7 +371,7 @@ file.style.background = "black";
     document.body.appendChild(file);
     document.body.style.overflow = "hidden";
 
-  document.getElementById("checkSecret").onclick = function() {
+ document.getElementById("checkSecret").onclick = function() {
     const secretAnswer = document.getElementById("secretAnswer").value.trim().toLowerCase();
 
     if (secretAnswer !== "отель") {
@@ -383,19 +383,8 @@ file.style.background = "black";
         <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
         <p>ЗАПУСК РАСШИФРОВКИ...</p>
 
-        <div style="
-            width: 85%;
-            max-width: 400px;
-            height: 12px;
-            border: 1px solid red;
-            margin: 35px auto 15px;
-        ">
-            <div id="progressBar" style="
-                width: 0%;
-                height: 100%;
-                background: red;
-                transition: width 0.05s linear;
-            "></div>
+        <div style="width:85%;max-width:400px;height:12px;border:1px solid red;margin:35px auto 15px;">
+            <div id="progressBar" style="width:0%;height:100%;background:red;transition:width 0.05s linear;"></div>
         </div>
 
         <p id="progressText">0%</p>
@@ -434,16 +423,14 @@ file.style.background = "black";
                     file.innerHTML = 
                         <h1>SUBJECT_013.log</h1>
                         <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
-                        <hr style="border-color: #850000; margin: 30px auto; max-width: 400px;">
-
+                        <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
                         <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
                         <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
                         <br>
                         <h2>НО ЕСТЬ ОДНА ПРОБЛЕМА...</h2>
                         <br>
                         <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
-
-                        <p style="margin-top: 60px; color: #550000;">
+                        <p style="margin-top:60px;color:#550000;">
                             ЗАПИСЬ №013 ЗАВЕРШЕНА.
                         </p>
                     ;
