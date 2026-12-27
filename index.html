@@ -444,13 +444,17 @@ document.getElementById("nextFile").onclick = function() {
         <p>ЗАПУСК ПОВРЕЖДЁННОГО ФАЙЛА...</p>
         <hr style="border-color:red;max-width:400px;">
 
-        <h2>ОБНАРУЖЕНЫ ФРАГМЕНТЫ ПАМЯТИ</h2>
+       <h2>ФРАГМЕНТ ПОВРЕЖДЁН</h2>
 
-        <p>ЗАПИСЬ №001: ДВА ОБЪЕКТА. ОДИН ЖЕЛЕЙНЫЙ МЕДВЕДЬ.</p>
-        <p>ЗАПИСЬ №002: ФРАЗА, КОТОРАЯ НЕ ДОЛЖНА БЫЛА ПОПАСТЬ В АРХИВ.</p>
-        <p>ЗАПИСЬ №003: «ЩА МЕДВЕДЯ ...»</p>
+<p>ОДНАЖДЫ ОДИН ИЗ ОБЪЕКТОВ ПРОИЗНЁС ФРАЗУ, КОТОРАЯ НЕ ИМЕЛА НИКАКОГО СМЫСЛА.</p>
 
-        <h2>ВОССТАНОВИТЕ ПРОПУЩЕННОЕ СЛОВО</h2>
+<p>В НЕЙ БЫЛО ДЕЙСТВУЮЩЕЕ ЛИЦО, ОБЫЧНЫЙ ОБЪЕКТ И ДЕЙСТВИЕ, КОТОРОЕ ДОЛЖНО БЫЛО ПРОИЗОЙТИ ПОЗЖЕ.</p>
+
+<p>ЗАПИСЬ СОХРАНИЛА ТОЛЬКО ПОСЛЕДСТВИЕ.</p>
+
+<p>«...»</p>
+
+<h2>ВОПРОС: КАКАЯ ФРАЗА БЫЛА ПРОИЗНЕСЕНА?</h2>
 
         <input id="memoryAnswer" placeholder="ВВЕДИ СЛОВО">
         <button id="memoryCheck">ВОССТАНОВИТЬ</button>
@@ -460,7 +464,7 @@ document.getElementById("nextFile").onclick = function() {
     document.getElementById("memoryCheck").onclick = function() {
         const answer = document.getElementById("memoryAnswer").value.trim().toLowerCase();
 
-        if (answer === "переварю") {
+        if (answer === "пшик пшик подмышка") {
             file.innerHTML = `
                 <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
                 <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
