@@ -553,7 +553,6 @@ document.getElementById("houseCheck").onclick = function() {
 };
 
 // ПРОДОЛЖЕНИЕ СЮЖЕТА ПОСЛЕ ПОСЛЕДНЕЙ ЗАПИСИ
-// ПРОДОЛЖЕНИЕ СЮЖЕТА ПОСЛЕ ПОСЛЕДНЕЙ ЗАПИСИ
 
 document.addEventListener("click", function(event) {
     const clickedButton = event.target.closest("#lastRecord");
@@ -638,10 +637,6 @@ document.addEventListener("click", function(event) {
 
         const question = questions[current];
         const text = document.getElementById("dialogueText");
-
-        // Ждём 2 секунды перед печатью вопроса
-        setTimeout(function() {
-            typeText(text, question.text, 65, function() {
 
                 // Ждём 1 секунду после печати
                 setTimeout(function() {
