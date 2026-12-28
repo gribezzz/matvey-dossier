@@ -503,15 +503,31 @@ document.getElementById("houseCheck").onclick = function() {
             <p style="margin-top:30px;color:#222;">Можете закрыть эту страницу.</p>
         `;
 
-        setTimeout(function() {
-            file.innerHTML = `
-                <h1 style="color:red;">ОШИБКА</h1>
-                <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
-                <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
-                <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
-                <p style="margin-top:60px;">ВЫ НЕ ДОЛЖНЫ БЫЛИ ДОЙТИ ДО ЭТОГО МЕСТА.</p>
-            `;
-        }, 2000);
+      setTimeout(function() {
+    file.innerHTML = `
+        <h1 style="color:red;">ОШИБКА</h1>
+        <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
+        <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
+        <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
+
+        <p id="secretMessage" style="margin-top:60px;"></p>
+        <button id="lastRecord" class="hidden">ПРОЧИТАТЬ ПОСЛЕДНЮЮ ЗАПИСЬ</button>
+    `;
+
+    const message = "ты ведь понимаешь, что это не просто игра?";
+    const output = document.getElementById("secretMessage");
+    let i = 0;
+
+    const typing = setInterval(function() {
+        output.textContent += message[i];
+        i++;
+
+        if (i >= message.length) {
+            clearInterval(typing);
+            document.getElementById("lastRecord").classList.remove("hidden");
+        }
+    }, 70);
+}, 2000);
 
     } else {
         document.getElementById("houseError").textContent =
