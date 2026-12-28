@@ -551,6 +551,161 @@ document.getElementById("houseCheck").onclick = function() {
 };
 
 };
+
+// ПРОДОЛЖЕНИЕ СЮЖЕТА ПОСЛЕ ПОСЛЕДНЕЙ ЗАПИСИ
+
+document.addEventListener("click", function(event) {
+    if (event.target.id !== "lastRecord") return;
+
+    const file = document.getElementById("secretFile");
+
+    const questions = [
+        {
+            text: "Как ты узнал о сайте?",
+            answers: [
+                "Случайно наткнулся.",
+                "Я искал его."
+            ]
+        },
+        {
+            text: "Ты продолжил бы поиски, если бы знал, что найдёшь?",
+            answers: [
+                "Да. Я хотел узнать правду.",
+                "Нет. Я бы никогда сюда не полез."
+            ]
+        },
+        {
+            text: "Ты готов узнать, что произошло на самом деле?",
+            answers: [
+                "Да. Рассказывай.",
+                "Сначала объясни, кто ты."
+            ]
+        }
+    ];
+
+    let current = 0;
+
+    function typeText(element, text, speed, callback) {
+        let i = 0;
+        element.textContent = "";
+
+        const timer = setInterval(function() {
+            element.textContent += text[i];
+            i++;
+
+            if (i >= text.length) {
+                clearInterval(timer);
+                if (callback) callback();
+            }
+        }, speed);
+    }
+
+    function showQuestion() {
+        file.innerHTML = `
+            <div style="
+                min-height:80vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                padding:25px;
+            ">
+                <p style="color:#555;font-size:12px;">
+                    НЕИЗВЕСТНЫЙ
+                </p>
+
+                <h2 id="dialogueText" style="
+                    color:#ddd;
+                    max-width:550px;
+                    line-height:1.7;
+                    min-height:100px;
+                "></h2>
+
+                <div id="dialogueAnswers" style="
+                    display:flex;
+                    flex-direction:column;
+                    width:100%;
+                    max-width:400px;
+                    margin-top:25px;
+                "></div>
+            </div>
+        `;
+
+        const question = questions[current];
+        const text = document.getElementById("dialogueText");
+
+        typeText(text, question.text, 65, function() {
+            const answers = document.getElementById("dialogueAnswers");
+
+            question.answers.forEach(function(answer) {
+                const button = document.createElement("button");
+                button.textContent = answer;
+                button.style.width = "100%";
+                button.style.margin = "8px 0";
+
+                button.onclick = function() {
+                    current++;
+
+                    if (current < questions.length) {
+                        showQuestion();
+                    } else {
+                        showFinalPhrase();
+                    }
+                };
+
+                answers.appendChild(button);
+            });
+        });
+    }
+
+    function showFinalPhrase() {
+        file.innerHTML = `
+            <div style="
+                min-height:80vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                padding:25px;
+            ">
+                <p style="color:#555;font-size:12px;">
+                    НЕИЗВЕСТНЫЙ
+                </p>
+                <h2 id="finalText" style="color:#ddd;"></h2>
+            </div>
+        `;
+
+        typeText(
+            document.getElementById("finalText"),
+            "Тогда нам пора поговорить лично.",
+            85,
+            function() {
+                setTimeout(function() {
+                    file.style.background = "black";
+                    file.innerHTML = `
+                        <div style="
+                            min-height:80vh;
+                            display:flex;
+                            flex-direction:column;
+                            justify-content:center;
+                            align-items:center;
+                        ">
+                            <h1 style="color:#777;">СВЯЗЬ ПРЕРВАНА</h1>
+                            <p style="color:#555;">
+                                ...
+                            </p>
+                            <p style="color:#a00000;">
+                                ЗАМОК ЗАКРЫТ
+                            </p>
+                        </div>
+                    `;
+                }, 1800);
+            }
+        );
+    }
+
+    showQuestion();
+});
     
 </script>
 </body>
