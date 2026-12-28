@@ -553,9 +553,14 @@ document.getElementById("houseCheck").onclick = function() {
 };
 
 // ПРОДОЛЖЕНИЕ СЮЖЕТА ПОСЛЕ ПОСЛЕДНЕЙ ЗАПИСИ
+// ПРОДОЛЖЕНИЕ СЮЖЕТА ПОСЛЕ ПОСЛЕДНЕЙ ЗАПИСИ
 
 document.addEventListener("click", function(event) {
-    if (event.target.id !== "lastRecord") return;
+    const clickedButton = event.target.closest("#lastRecord");
+    if (!clickedButton) return;
+
+    // Блокируем повторное нажатие
+    clickedButton.disabled = true;
 
     const file = document.getElementById("secretFile");
 
@@ -564,7 +569,7 @@ document.addEventListener("click", function(event) {
             text: "Как ты узнал о сайте?",
             answers: [
                 "Случайно наткнулся.",
-                "Я искал его."
+                "Мне друг показал."
             ]
         },
         {
@@ -634,28 +639,35 @@ document.addEventListener("click", function(event) {
         const question = questions[current];
         const text = document.getElementById("dialogueText");
 
-        typeText(text, question.text, 65, function() {
-            const answers = document.getElementById("dialogueAnswers");
+        // Ждём 2 секунды перед печатью вопроса
+        setTimeout(function() {
+            typeText(text, question.text, 65, function() {
 
-            question.answers.forEach(function(answer) {
-                const button = document.createElement("button");
-                button.textContent = answer;
-                button.style.width = "100%";
-                button.style.margin = "8px 0";
+                // Ждём 1 секунду после печати
+                setTimeout(function() {
+                    const answers = document.getElementById("dialogueAnswers");
 
-                button.onclick = function() {
-                    current++;
+                    question.answers.forEach(function(answer) {
+                        const button = document.createElement("button");
+                        button.textContent = answer;
+                        button.style.width = "100%";
+                        button.style.margin = "8px 0";
 
-                    if (current < questions.length) {
-                        showQuestion();
-                    } else {
-                        showFinalPhrase();
-                    }
-                };
+                        button.onclick = function() {
+                            current++;
 
-                answers.appendChild(button);
+                            if (current < questions.length) {
+                                showQuestion();
+                            } else {
+                                showFinalPhrase();
+                            }
+                        };
+
+                        answers.appendChild(button);
+                    });
+                }, 1000);
             });
-        });
+        }, 2000);
     }
 
     function showFinalPhrase() {
@@ -671,6 +683,7 @@ document.addEventListener("click", function(event) {
                 <p style="color:#555;font-size:12px;">
                     НЕИЗВЕСТНЫЙ
                 </p>
+
                 <h2 id="finalText" style="color:#ddd;"></h2>
             </div>
         `;
@@ -682,6 +695,7 @@ document.addEventListener("click", function(event) {
             function() {
                 setTimeout(function() {
                     file.style.background = "black";
+
                     file.innerHTML = `
                         <div style="
                             min-height:80vh;
@@ -691,9 +705,11 @@ document.addEventListener("click", function(event) {
                             align-items:center;
                         ">
                             <h1 style="color:#777;">СВЯЗЬ ПРЕРВАНА</h1>
+
                             <p style="color:#555;">
                                 ...
                             </p>
+
                             <p style="color:#a00000;">
                                 ЗАМОК ЗАКРЫТ
                             </p>
