@@ -743,6 +743,43 @@ document.getElementById("investigationNext").addEventListener("click", function(
     ];
 
     let currentQuestion = 0;
+    let transitionAudioContext = null;
+
+function prepareTransitionAudio() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    try {
+        transitionAudioContext = new AudioContext();
+        transitionAudioContext.resume();
+    } catch (e) {
+        transitionAudioContext = null;
+    }
+}
+
+function playDoorSound() {
+    if (!transitionAudioContext) return;
+
+    const ctx = transitionAudioContext;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(85, ctx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(28, ctx.currentTime + 0.7);
+
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.9);
+}
 
 
     function showQuestion() {
@@ -811,8 +848,9 @@ document.getElementById("investigationNext").addEventListener("click", function(
                             if (currentQuestion < questions.length) {
                                 showQuestion();
                             } else {
-                                showFinalPhrase();
-                            }
+    prepareTransitionAudio();
+    showFinalPhrase();
+}
                         });
 
                         answersContainer.appendChild(button);
@@ -824,67 +862,61 @@ document.getElementById("investigationNext").addEventListener("click", function(
     }
 
 
-    // ПОСЛЕДНЯЯ ФРАЗА
+  // ПОСЛЕДНЯЯ ФРАЗА
 
-    function showFinalPhrase() {
+function showFinalPhrase() {
 
-        file.innerHTML = `
-            <div style="
-                min-height:80vh;
-                display:flex;
-                flex-direction:column;
-                justify-content:center;
-                align-items:center;
-                padding:25px;
-            ">
+    file.innerHTML = `
+        <div style="
+            min-height:80vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:25px;
+        ">
+            <p style="color:#555;font-size:12px;">
+                НЕИЗВЕСТНЫЙ
+            </p>
+            <h2 id="finalText" style="color:#ddd;"></h2>
+        </div>
+    `;
 
-                <p style="color:#555;font-size:12px;">
-                    НЕИЗВЕСТНЫЙ
-                </p>
+    typeText(
+        document.getElementById("finalText"),
+        "Тогда нам пора поговорить лично.",
+        85,
+        function() {
+            setTimeout(function() {
 
-                <h2 id="finalText" style="color:#ddd;"></h2>
-
-            </div>
-        `;
-
-        typeText(
-            document.getElementById("finalText"),
-            "Тогда нам пора поговорить лично.",
-            85,
-            function() {
+                file.style.background = "black";
+                file.innerHTML = `
+                    <div style="
+                        min-height:80vh;
+                        display:flex;
+                        flex-direction:column;
+                        justify-content:center;
+                        align-items:center;
+                    ">
+                        <h1 style="color:#777;">
+                            СВЯЗЬ ПРЕРВАНА
+                        </h1>
+                        <p style="color:#555;">...</p>
+                        <p style="color:#a00000;">
+                            ЗАМОК ЗАКРЫТ
+                        </p>
+                    </div>
+                `;
 
                 setTimeout(function() {
+                    playDoorSound();
+                    showRoomScene();
+                }, 2500);
 
-                    file.style.background = "black";
-
-                    file.innerHTML = `
-                        <div style="
-                            min-height:80vh;
-                            display:flex;
-                            flex-direction:column;
-                            justify-content:center;
-                            align-items:center;
-                        ">
-
-                            <h1 style="color:#777;">
-                                СВЯЗЬ ПРЕРВАНА
-                            </h1>
-
-                            <p style="color:#555;">
-                                ...
-                            </p>
-
-                            <p style="color:#a00000;">
-                                ЗАМОК ЗАКРЫТ
-                            </p>
-
-                        </div>
-                    `;
-
-                }, 1800);
-            }
-        );
-    }
+            }, 1800);
+        }
+    );
+}
 
 });
 
