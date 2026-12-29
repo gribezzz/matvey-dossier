@@ -1,346 +1,287 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ДОСЬЕ №013</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
+    background: #050505;
+    color: #d00000;
+    font-family: "Courier New", monospace;
+    text-align: center;
     margin: 0;
     min-height: 100vh;
-    background: #050505;
-    color: #c7c7c7;
-    font-family: "Courier New", monospace;
-    overflow-x: hidden;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        rgba(255,255,255,0.025) 1px,
-        transparent 3px
-    );
-}
-
-.screen {
-    display: none;
-    min-height: 100vh;
-    padding: 25px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    text-align: center;
 }
 
-.screen.active {
-    display: flex;
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 25px;
 }
 
 h1 {
-    color: #bd1717;
     font-size: 30px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px red;
 }
 
-p {
-    line-height: 1.7;
+h2 {
+    font-size: 20px;
+    line-height: 1.5;
 }
+
+p { line-height: 1.6; }
 
 button {
+    padding: 14px 22px;
+    margin: 10px;
     background: transparent;
-    border: 1px solid #8e1717;
-    color: #c9c9c9;
-    padding: 13px 22px;
-    margin: 8px;
+    border: 1px solid red;
+    color: #ff2222;
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 button:hover {
-    background: #651010;
-    color: white;
+    background: #300000;
 }
 
 input {
-    background: #080808;
-    border: 1px solid #8e1717;
-    color: white;
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 20px auto;
     padding: 13px;
-    width: min(320px, 90%);
-    font-family: inherit;
-    font-size: 17px;
+    background: #101010;
+    border: 1px solid #850000;
+    color: #ff3333;
     text-align: center;
-    outline: none;
-    margin: 15px;
+    font-family: inherit;
+    font-size: 18px;
 }
 
-.small {
-    color: #666;
-    font-size: 12px;
+.hidden { display: none !important; }
+
+.message {
+    min-height: 25px;
+    color: #ff3333;
 }
 
-.red {
-    color: #c21c1c;
+.hint {
+    margin-top: 45px;
+    color: #333;
+    font-size: 10px;
 }
 
 #screamer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
     background: black;
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: none;
+    color: red;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-}
-
-#screamer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-#investigation {
-    background: #050505;
-}
-
-.file {
-    width: min(750px, 95%);
-    min-height: 400px;
-    padding: 30px;
-    border: 1px solid #3d1010;
-    background: #090909;
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-}
-
-.file h2 {
-    color: #a91b1b;
-    font-size: 19px;
-    border-bottom: 1px solid #381010;
-    padding-bottom: 12px;
-}
-
-.file button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    margin: 12px 0;
-}
-
-#room {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 300;
-    background:
-        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
-        url("room.webp") center / cover no-repeat;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
-}
-
-#roomText {
-    color: #d1d1d1;
-    font-size: 18px;
-    text-shadow: 0 0 10px black;
-    background: rgba(0,0,0,0.55);
     padding: 20px;
-    max-width: 600px;
+    animation: horrorFlash 0.12s infinite;
 }
 
-.roomLabel {
+.noise {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    color: #a9a9a9;
-    font-size: 11px;
-    letter-spacing: 2px;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,0,0,0.2) 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+    animation: noiseFlash 0.2s infinite;
 }
 
-.glitch {
+.scary-face {
+    font-size: clamp(35px, 10vw, 75px);
+    text-shadow: 0 0 20px red;
     animation: glitch 0.15s infinite;
 }
 
 @keyframes glitch {
-    0% { transform: translate(0); }
-    25% { transform: translate(2px, -1px); }
-    50% { transform: translate(-2px, 1px); }
-    75% { transform: translate(1px, 2px); }
-    100% { transform: translate(0); }
+    0% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    100% { transform: translateX(-3px); }
+}
+
+@keyframes horrorFlash {
+    0%, 100% { background: black; }
+    50% { background: #240000; }
+}
+
+@keyframes noiseFlash {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.1; }
+}
+
+#investigation:not(.hidden) {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+#investigation h1,
+#investigation p {
+    text-align: center;
+    max-width: 600px;
+}
+
+#investigation .message {
+    max-width: 500px;
+    text-align: center;
+}
+
+#secretFile {
+    scrollbar-width: thin;
+    scrollbar-color: #650000 black;
+}
+
+#secretFile button {
+    max-width: 400px;
+}
+
+#roomScene {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.65)
+        ),
+        url("room.webp") center / cover no-repeat;
+}
+
+#roomText {
+    color: #aaa;
+    font-size: 14px;
+    text-shadow: 0 0 8px black;
+    background: rgba(0,0,0,0.5);
+    padding: 15px 22px;
+    max-width: 550px;
 }
 
 @media (max-width: 600px) {
-    h1 {
-        font-size: 23px;
-    }
-
-    .file {
-        padding: 18px;
-    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 17px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- НАЧАЛО -->
+<div class="container">
 
-<section id="start" class="screen active">
-    <p class="small">АРХИВНАЯ СИСТЕМА / УЗЕЛ 04</p>
-    <h1>ДОСЬЕ №013</h1>
-    <p>ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...</p>
-    <p class="small">НЕИЗВЕСТНЫЙ СЕАНС ОБНАРУЖЕН</p>
-    <button id="open">ОТКРЫТЬ ДОСЬЕ</button>
-</section>
+    <div id="start">
+        <h1>ДОСЬЕ №013</h1>
+        <p>СЕКРЕТНЫЙ АРХИВ</p>
+        <p>ДОСТУП К ИНФОРМАЦИИ ОГРАНИЧЕН</p>
+        <button id="open">ОТКРЫТЬ ДОСЬЕ</button>
+    </div>
 
-<!-- ВЫБОР -->
+    <div id="gender" class="hidden">
+        <h1>ВЫБЕРИТЕ ПОЛ</h1>
+        <button id="male">МУЖСКОЙ</button>
+        <button id="female">ЖЕНСКИЙ</button>
+        <p id="genderMessage" class="message"></p>
+    </div>
 
-<section id="gender" class="screen">
-    <h1>ПОДТВЕРЖДЕНИЕ</h1>
-    <p>Укажите вашу личность.</p>
-    <button id="male">МУЖСКОЙ</button>
-    <button id="female">ЖЕНСКИЙ</button>
-</section>
+    <div id="captcha" class="hidden">
+        <h2 id="question">ВВЕДИТЕ ПОЛНОСТЬЮ СВОЮ ДАТУ РОЖДЕНИЯ.</h2>
+        <p id="example">Например: 06.07.1967</p>
 
-<!-- КАПЧА -->
+        <input id="answer" type="text"
+               placeholder="ДД.ММ.ГГГГ" maxlength="10">
 
-<section id="captcha" class="screen">
-    <h1>ПРОВЕРКА</h1>
-    <p>Докажите, что вы не автоматическая система.</p>
-    <p id="captchaQuestion" class="red"></p>
-    <input id="captchaAnswer" placeholder="Введите ответ">
-    <button id="captchaSubmit">ПОДТВЕРДИТЬ</button>
-    <p id="captchaError" class="small"></p>
-</section>
+        <button id="confirm">ПОДТВЕРДИТЬ</button>
+        <p id="error" class="message"></p>
 
-<!-- ПОДТВЕРЖДЕНИЕ -->
+        <p id="hint" class="hint hidden">
+            пиши че угодно, я сам не знаю
+        </p>
+    </div>
 
-<section id="confirmed" class="screen">
-    <h1>ЛИЧНОСТЬ ПОДТВЕРЖДЕНА</h1>
-    <p>Доступ к архиву разрешён.</p>
-    <p class="small">SUBJECT_013</p>
-    <button id="begin">ПРОДОЛЖИТЬ</button>
-</section>
+    <div id="confirmed" class="hidden">
+        <h1>ЛИЧНОСТЬ ПОДТВЕРЖДЕНА</h1>
+        <p>ДОСТУП РАЗРЕШЁН</p>
+        <p class="hint">ОБЪЕКТ №013 УСПЕШНО ИДЕНТИФИЦИРОВАН</p>
+        <button id="continue">ПРОДОЛЖИТЬ</button>
+    </div>
 
-<!-- СКРИМЕР -->
+</div>
 
-<div id="screamer"></div>
+<div id="screamer" class="hidden">
+    <div class="noise"></div>
+    <div class="scary-face">013</div>
+</div>
 
-<!-- РАССЛЕДОВАНИЕ -->
+<div id="investigation" class="hidden">
+    <h1>СОЕДИНЕНИЕ ВОССТАНОВЛЕНО</h1>
 
-<section id="investigation" class="screen">
-    <div class="file" id="file"></div>
-</section>
+    <p>НЕИЗВЕСТНЫЙ ПОЛЬЗОВАТЕЛЬ ПЫТАЕТСЯ УСТАНОВИТЬ СВЯЗЬ...</p>
 
-<!-- КОМНАТА -->
+    <div class="message">
+        <p>НЕИЗВЕСТНЫЙ:</p>
+        <p>ты всё-таки открыл это дело.</p>
+        <p>объект №013 — не тот, кем кажется.</p>
+        <p>НЕ ПОЗВОЛЯЙ ИМ УЗНАТЬ, ЧТО ТЫ ЗДЕСЬ.</p>
+    </div>
 
-<div id="room">
-    <div class="roomLabel">UNKNOWN SYSTEM / SECTOR 013</div>
+    <button id="investigationNext">ПРОДОЛЖИТЬ</button>
+</div>
+
+<div id="roomScene">
     <p id="roomText"></p>
 </div>
 
 <script>
 /* -------------------------
-   ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+   ЭЛЕМЕНТЫ СТРАНИЦЫ
 ------------------------- */
 
-const screens = document.querySelectorAll(".screen");
+const startScreen = document.getElementById("start");
+const genderScreen = document.getElementById("gender");
+const captchaScreen = document.getElementById("captcha");
+const confirmedScreen = document.getElementById("confirmed");
+const screamerScreen = document.getElementById("screamer");
+const investigationScreen = document.getElementById("investigation");
 
-function showScreen(id) {
-    screens.forEach(screen => {
-        screen.classList.remove("active");
-    });
+const answerInput = document.getElementById("answer");
+const errorMessage = document.getElementById("error");
 
-    document.getElementById(id).classList.add("active");
-}
+const file = null;
 
-/* -------------------------
-   НАЧАЛО
-------------------------- */
+let captchaStep = 1;
+let currentQuestion = 0;
 
-document.getElementById("open").addEventListener("click", () => {
-    showScreen("gender");
-});
-
-document.getElementById("male").addEventListener("click", () => {
-    showScreen("captcha");
-});
-
-document.getElementById("female").addEventListener("click", () => {
-    showScreen("captcha");
-});
-
-/* -------------------------
-   КАПЧА
-------------------------- */
-
-const captchaQuestions = [
-    { question: "СКОЛЬКО БУДЕТ 7 + 5?", answer: "12" },
-    { question: "НАПИШИТЕ СЛОВО: АРХИВ", answer: "архив" },
-    { question: "СКОЛЬКО БУДЕТ 3 × 4?", answer: "12" }
-];
-
-let captchaIndex = 0;
-
-function showCaptcha() {
-    document.getElementById("captchaQuestion").textContent =
-        captchaQuestions[captchaIndex].question;
-}
-
-showCaptcha();
-
-document.getElementById("captchaSubmit").addEventListener("click", () => {
-    const answer = document.getElementById("captchaAnswer")
-        .value.trim().toLowerCase();
-
-    const correct = captchaQuestions[captchaIndex].answer.toLowerCase();
-
-    if (answer === correct) {
-        showScreen("confirmed");
-    } else {
-        document.getElementById("captchaError").textContent =
-            "ОШИБКА. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
-    }
-});
-
-document.getElementById("begin").addEventListener("click", () => {
-    startScreamer();
-});
-
-/* -------------------------
-   СКРИМЕР
-------------------------- */
-
-function startScreamer() {
-    const screamer = document.getElementById("screamer");
-
-    screamer.style.display = "flex";
-    screamer.classList.add("glitch");
-
-    playSound("scary");
-
-    setTimeout(() => {
-        screamer.style.display = "none";
-        screamer.classList.remove("glitch");
-        startInvestigation();
-    }, 1300);
-}
 
 /* -------------------------
    ЗВУКИ
@@ -356,7 +297,7 @@ const sounds = {
     slam: new Audio("loud-door-slam_my9xfbeo(1).mp3")
 };
 
-Object.values(sounds).forEach(sound => {
+Object.values(sounds).forEach(function(sound) {
     sound.preload = "auto";
     sound.volume = 0.5;
 });
@@ -372,8 +313,8 @@ function playSound(name, loop = false) {
     sound.currentTime = 0;
     sound.loop = loop;
 
-    sound.play().catch(error => {
-        console.log("Не удалось воспроизвести звук:", name, error);
+    sound.play().catch(function(error) {
+        console.log("Ошибка воспроизведения:", name, error);
     });
 }
 
@@ -382,304 +323,792 @@ function stopSound(name) {
     sounds[name].currentTime = 0;
 }
 
-/* -------------------------
-   ПЕЧАТЬ ТЕКСТА
-------------------------- */
-
-function typeText(element, text, speed = 35, callback = null) {
-    let index = 0;
-    element.textContent = "";
-
-    const timer = setInterval(() => {
-        element.textContent += text[index];
-        index++;
-
-        if (index >= text.length) {
-            clearInterval(timer);
-
-            if (callback) callback();
-        }
-    }, speed);
+function stopAllSounds() {
+    Object.keys(sounds).forEach(function(name) {
+        stopSound(name);
+    });
 }
 
-/* -------------------------
-   РАССЛЕДОВАНИЕ
-------------------------- */
+/*
+  Разблокировка звуков происходит по нажатию
+  последнего ответа в диалоге.
+  Все файлы запускаются без звука и сразу останавливаются.
+*/
 
-const file = document.getElementById("file");
+function unlockSounds() {
+    Object.values(sounds).forEach(function(sound) {
+        sound.muted = true;
 
-let riddleIndex = 0;
+        const promise = sound.play();
 
-const riddles = [
-    {
-        title: "ЗАПИСЬ №001",
-        text: "Я подготовил для тебя первую загадку. Ответ связан с местом, где люди останавливаются на время. Там есть номера, коридоры и закрытые двери. Что это?",
-        answer: "отель"
-    },
-    {
-        title: "ЗАПИСЬ №002",
-        text: "Следующая запись выглядит бессмысленно. Возможно, ты уже слышал эту фразу раньше. Введи её полностью.",
-        answer: "пшик пшик подмышка"
-    },
-    {
-        title: "ЗАПИСЬ №003",
-        text: "Последняя запись. Иногда самое очевидное объяснение оказывается неправильным. Но иногда ответ находится прямо перед глазами. Введи известную тебе фразу.",
-        answer: "а может это его дом"
-    }
-];
-
-function startInvestigation() {
-    showScreen("investigation");
-
-    file.innerHTML = `
-        <h2>UNKNOWN SYSTEM / BUILD 0.13</h2>
-        <p class="red">ОБНАРУЖЕНА НЕИЗВЕСТНАЯ ЗАПИСЬ</p>
-        <p>Ты ведь получал письмо.</p>
-        <p>Ты тогда не придал ему значения.</p>
-        <p>Попробуй вспомнить, что в нём было.</p>
-        <p class="small">AWAITING INPUT...</p>
-        <button id="investigationNext">ОТКРЫТЬ ЗАПИСЬ</button>
-    `;
-
-    document.getElementById("investigationNext")
-        .addEventListener("click", showRiddle);
-}
-
-function showRiddle() {
-    const riddle = riddles[riddleIndex];
-
-    file.innerHTML = `
-        <h2>${riddle.title}</h2>
-        <p id="riddleText"></p>
-        <input id="riddleAnswer" placeholder="Введите ответ">
-        <button id="checkRiddle">ПРОВЕРИТЬ</button>
-        <p id="riddleError" class="small"></p>
-    `;
-
-    typeText(document.getElementById("riddleText"), riddle.text, 25);
-
-    document.getElementById("checkRiddle").addEventListener("click", () => {
-        const answer = document.getElementById("riddleAnswer")
-            .value.trim().toLowerCase();
-
-        if (answer === riddle.answer) {
-            riddleIndex++;
-
-            if (riddleIndex < riddles.length) {
-                showRiddle();
-            } else {
-                showEndingSequence();
-            }
+        if (promise) {
+            promise.then(function() {
+                sound.pause();
+                sound.currentTime = 0;
+                sound.muted = false;
+            }).catch(function() {
+                sound.muted = false;
+            });
         } else {
-            document.getElementById("riddleError").textContent =
-                "НЕВЕРНЫЙ ОТВЕТ.";
+            sound.muted = false;
         }
     });
 }
 
+
 /* -------------------------
-   ЛОЖНАЯ КОНЦОВКА
+   ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
 ------------------------- */
 
-function showEndingSequence() {
-    file.innerHTML = `
-        <h2>ЗАПИСЬ ЗАВЕРШЕНА</h2>
-        <p class="red">АРХИВ УСПЕШНО ЗАКРЫТ</p>
-        <p>Спасибо за участие.</p>
-        <p class="small">СЕАНС ЗАВЕРШЁН.</p>
-    `;
+function showScreen(screen) {
+    [
+        startScreen,
+        genderScreen,
+        captchaScreen,
+        confirmedScreen,
+        screamerScreen,
+        investigationScreen
+    ].forEach(function(item) {
+        item.classList.add("hidden");
+    });
 
-    setTimeout(() => {
-        file.innerHTML = `
-            <h2 class="red">ОШИБКА</h2>
-            <p>Попытка завершить сеанс отклонена.</p>
-            <p class="small">CONNECTION STILL ACTIVE</p>
-        `;
-
-        setTimeout(() => {
-            showUnknownMessage();
-        }, 500);
-    }, 1800);
+    screen.classList.remove("hidden");
 }
 
+
 /* -------------------------
-   СООБЩЕНИЕ НЕИЗВЕСТНОГО
+   ПЕРВАЯ КНОПКА
 ------------------------- */
 
-function showUnknownMessage() {
-    file.innerHTML = `
-        <h2>НЕИЗВЕСТНЫЙ</h2>
-        <p id="unknownText"></p>
-    `;
+document.getElementById("open").addEventListener("click", function() {
+    showScreen(genderScreen);
+});
 
-    typeText(
-        document.getElementById("unknownText"),
-        "Ты ведь понимаешь, что это не просто игра?",
-        55,
-        () => {
-            setTimeout(showQuestions, 1500);
+
+/* -------------------------
+   ВЫБОР ПОЛА
+------------------------- */
+
+document.getElementById("male").addEventListener("click", function() {
+    showScreen(captchaScreen);
+});
+
+document.getElementById("female").addEventListener("click", function() {
+    document.getElementById("genderMessage").textContent = "ТЫ ЧЁ ИШАК?";
+});
+
+
+/* -------------------------
+   CAPTCHA
+------------------------- */
+
+document.getElementById("confirm").addEventListener("click", function() {
+    const value = answerInput.value.trim();
+
+    if (captchaStep === 1) {
+        if (value !== "Я") {
+            errorMessage.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
+            return;
         }
-    );
-}
 
-/* -------------------------
-   ВОПРОСЫ НЕИЗВЕСТНОГО
-------------------------- */
+        captchaStep = 2;
 
-const questions = [
-    {
-        text: "Как ты узнал о сайте?",
-        answers: [
-            "Случайно наткнулся.",
-            "Мне друг показал."
-        ]
-    },
-    {
-        text: "Ты продолжил бы поиски, если бы знал, что найдёшь?",
-        answers: [
-            "Да. Я хотел узнать правду.",
-            "Нет. Я бы никогда сюда не полез."
-        ]
-    },
-    {
-        text: "Ты готов узнать, что произошло на самом деле?",
-        answers: [
-            "Да. Рассказывай.",
-            "Сначала объясни, кто ты."
-        ]
-    }
-];
+        document.getElementById("question").textContent =
+            "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
 
-let currentQuestion = 0;
+    } else if (captchaStep === 2) {
+        if (value !== "Я") {
+            errorMessage.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+            return;
+        }
 
-function showQuestions() {
-    if (currentQuestion >= questions.length) {
-        showFinalPhrase();
+        captchaStep = 3;
+
+        document.getElementById("question").textContent =
+            "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
+
+        document.getElementById("hint").classList.remove("hidden");
+
+    } else {
+        if (value === "") {
+            errorMessage.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
+            return;
+        }
+
+        showScreen(confirmedScreen);
         return;
     }
 
-    const question = questions[currentQuestion];
+    answerInput.value = "";
+    errorMessage.textContent = "";
+    answerInput.focus();
+});
 
-    file.innerHTML = `
-        <h2>НЕИЗВЕСТНЫЙ</h2>
-        <p id="questionText"></p>
-        <div id="questionAnswers"></div>
+
+/* -------------------------
+   ПЕРЕХОД К СКРИМЕРУ
+------------------------- */
+
+document.getElementById("continue").addEventListener("click", function() {
+    showScreen(screamerScreen);
+
+    setTimeout(function() {
+        showScreen(investigationScreen);
+    }, 2500);
+});
+
+
+/* -------------------------
+   УВЕДОМЛЕНИЕ
+------------------------- */
+
+function sendNotification() {
+    if (!("Notification" in window)) return;
+
+    Notification.requestPermission().then(function(permission) {
+        if (permission === "granted" && navigator.serviceWorker) {
+            navigator.serviceWorker.ready.then(function(registration) {
+                registration.showNotification("НЕИЗВЕСТНЫЙ НОМЕР", {
+                    body: "он уже знает, что ты открыл досье."
+                });
+            });
+        }
+    });
+}
+
+
+/* -------------------------
+   НАЧАЛО РАССЛЕДОВАНИЯ
+------------------------- */
+
+document.getElementById("investigationNext").addEventListener("click", function() {
+
+    investigationScreen.classList.add("hidden");
+
+    const secretFile = document.createElement("div");
+    secretFile.id = "secretFile";
+
+    secretFile.style.position = "fixed";
+    secretFile.style.inset = "0";
+    secretFile.style.height = "100dvh";
+    secretFile.style.maxHeight = "100dvh";
+    secretFile.style.overflowY = "auto";
+    secretFile.style.overflowX = "hidden";
+    secretFile.style.touchAction = "pan-y";
+    secretFile.style.boxSizing = "border-box";
+    secretFile.style.webkitOverflowScrolling = "touch";
+    secretFile.style.padding = "40px 20px 60px";
+    secretFile.style.background = "black";
+    secretFile.style.color = "#d00000";
+    secretFile.style.fontFamily = '"Courier New", monospace';
+    secretFile.style.textAlign = "center";
+    secretFile.style.zIndex = "10000";
+
+    document.body.appendChild(secretFile);
+    document.body.style.overflow = "hidden";
+
+
+    /* -------------------------
+       ПЕРВАЯ ЗАГАДКА
+    ------------------------- */
+
+    secretFile.innerHTML = `
+        <h1>ОБНАРУЖЕН ФАЙЛ</h1>
+        <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
+        <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
+        <p>ДОСТУП ЗАБЛОКИРОВАН</p>
+        <p>ЧТОБЫ ОТКРЫТЬ ФАЙЛ, РЕШИ ЗАГАДКУ:</p>
+
+        <h2>
+            В АРХИВЕ ОБНАРУЖЕНО МЕСТО, КОТОРОЕ НЕ ОТМЕЧЕНО НИ НА ОДНОЙ КАРТЕ.<br><br>
+
+            ЕГО СУЩЕСТВОВАНИЕ ПОДТВЕРЖДАЮТ ЛИШЬ ПОВТОРЯЮЩИЕСЯ ВИЗИТЫ ДВУХ ОБЪЕКТОВ.<br><br>
+
+            ЗДЕСЬ ВРЕМЯ ИЗМЕРЯЕТСЯ НЕ ЧАСАМИ, А ПАРТИЯМИ.<br><br>
+
+            НЕКОТОРЫЕ СОБЫТИЯ ОСТАЛИСЬ ЗА ПРЕДЕЛАМИ ПРОТОКОЛА.<br><br>
+
+            ОДИН ИЗ ОБЪЕКТОВ ОДНАЖДЫ ПОПЫТАЛСЯ ИЗМЕНИТЬ АТМОСФЕРУ ЗАВЕДЕНИЯ, ИСПОЛЬЗУЯ НАПИТОК, КОТОРЫЙ НЕ ДОЛЖЕН БЫЛ ВЫЗЫВАТЬ ПОДОБНЫХ ПОСЛЕДСТВИЙ.<br><br>
+
+            УКАЖИТЕ КОДОВОЕ НАЗВАНИЕ МЕСТА.
+        </h2>
+
+        <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
+        <button id="checkSecret">РАСШИФРОВАТЬ</button>
+        <p id="secretError"></p>
     `;
 
-    typeText(
-        document.getElementById("questionText"),
-        question.text,
-        40,
-        () => {
-            setTimeout(() => {
-                question.answers.forEach(answerText => {
-                    const button = document.createElement("button");
+    document.getElementById("checkSecret").addEventListener("click", function() {
 
-                    button.textContent = answerText;
+        const secretAnswer = document.getElementById("secretAnswer")
+            .value.trim().toLowerCase();
 
-                    button.addEventListener("click", () => {
-                        currentQuestion++;
-                        showQuestions();
+        if (secretAnswer !== "отель") {
+            document.getElementById("secretError").textContent =
+                "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
+            return;
+        }
+
+        startDecryption();
+    });
+
+
+    /* -------------------------
+       АНИМАЦИЯ РАСШИФРОВКИ
+    ------------------------- */
+
+    function startDecryption() {
+
+        secretFile.innerHTML = `
+            <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
+            <p>ЗАПУСК РАСШИФРОВКИ...</p>
+
+            <div style="width:85%;max-width:400px;height:12px;border:1px solid red;margin:35px auto 15px;">
+                <div id="progressBar" style="width:0%;height:100%;background:red;transition:width 0.05s linear;"></div>
+            </div>
+
+            <p id="progressText">0%</p>
+            <p id="decryptStatus">ПОДКЛЮЧЕНИЕ К АРХИВУ...</p>
+        `;
+
+        let progress = 0;
+
+        const loading = setInterval(function() {
+
+            progress++;
+
+            document.getElementById("progressBar").style.width =
+                progress + "%";
+
+            document.getElementById("progressText").textContent =
+                progress + "%";
+
+            if (progress === 30) {
+                document.getElementById("decryptStatus").textContent =
+                    "ПОИСК ЗАПИСЕЙ...";
+            }
+
+            if (progress === 65) {
+                document.getElementById("decryptStatus").textContent =
+                    "ОБНАРУЖЕН НЕИЗВЕСТНЫЙ ОБЪЕКТ...";
+            }
+
+            if (progress === 90) {
+                document.getElementById("decryptStatus").textContent =
+                    "ЗАВЕРШЕНИЕ РАСШИФРОВКИ...";
+            }
+
+            if (progress >= 100) {
+
+                clearInterval(loading);
+
+                setTimeout(function() {
+
+                    secretFile.style.background = "#650000";
+
+                    setTimeout(function() {
+                        secretFile.style.background = "black";
+                        showSubjectFile();
+                    }, 250);
+
+                }, 500);
+            }
+
+        }, 35);
+    }
+
+
+    /* -------------------------
+       SUBJECT_013.log
+    ------------------------- */
+
+    function showSubjectFile() {
+
+        secretFile.innerHTML = `
+            <h1>SUBJECT_013.log</h1>
+            <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
+
+            <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
+
+            <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
+            <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
+
+            <h2 style="margin-top:45px;">
+                НО ЕСТЬ ОДНА ПРОБЛЕМА...
+            </h2>
+
+            <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
+
+            <p style="margin-top:50px;color:#550000;">
+                ОБНАРУЖЕН ДОПОЛНИТЕЛЬНЫЙ ФАЙЛ
+            </p>
+
+            <button id="nextFile">
+                ОТКРЫТЬ MEMORY_013.enc
+            </button>
+        `;
+
+        document.getElementById("nextFile").addEventListener(
+            "click",
+            showMemoryFile
+        );
+    }
+
+
+    /* -------------------------
+       MEMORY_013.enc
+    ------------------------- */
+
+    function showMemoryFile() {
+
+        secretFile.innerHTML = `
+            <h1>MEMORY_013.enc</h1>
+            <p>ЗАПУСК ПОВРЕЖДЁННОГО ФАЙЛА...</p>
+
+            <hr style="border-color:red;max-width:400px;">
+
+            <h2>ФРАГМЕНТ ПОВРЕЖДЁН</h2>
+
+            <p>
+                ОДНАЖДЫ ОДИН ИЗ ОБЪЕКТОВ ПРОИЗНЁС ФРАЗУ,
+                КОТОРАЯ НЕ ИМЕЛА НИКАКОГО СМЫСЛА.
+            </p>
+
+            <p>
+                В НЕЙ БЫЛО ДЕЙСТВУЮЩЕЕ ЛИЦО,
+                ОБЫЧНЫЙ ОБЪЕКТ И ДЕЙСТВИЕ,
+                КОТОРОЕ ДОЛЖНО БЫЛО ПРОИЗОЙТИ ПОЗЖЕ.
+            </p>
+
+            <p>ЗАПИСЬ СОХРАНИЛА ТОЛЬКО ПОСЛЕДСТВИЕ.</p>
+
+            <p>«...»</p>
+
+            <h2>ВОПРОС: КАКАЯ ФРАЗА БЫЛА ПРОИЗНЕСЕНА?</h2>
+
+            <input id="memoryAnswer" placeholder="ВВЕДИ СЛОВО">
+
+            <button id="memoryCheck">ВОССТАНОВИТЬ</button>
+
+            <p id="memoryError"></p>
+        `;
+
+        document.getElementById("memoryCheck").addEventListener("click", function() {
+
+            const value = document.getElementById("memoryAnswer")
+                .value.trim().toLowerCase();
+
+            if (value !== "пшик пшик подмышка") {
+
+                document.getElementById("memoryError").textContent =
+                    "ОШИБКА. ФРАГМЕНТ НЕ СОВПАДАЕТ.";
+
+                return;
+            }
+
+            showHouseRiddle();
+        });
+    }
+
+
+    /* -------------------------
+       ЗАГАДКА №003
+    ------------------------- */
+
+    function showHouseRiddle() {
+
+        secretFile.innerHTML = `
+            <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
+
+            <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
+
+            <hr style="border-color:red;max-width:400px;margin:30px auto;">
+
+            <p>ОБНАРУЖЕНА НОВАЯ ЗАПИСЬ.</p>
+            <p>КАТЕГОРИЯ: НЕИЗВЕСТНОЕ МЕСТО</p>
+
+            <h2>ЗАГАДКА №003</h2>
+
+            <p>
+                ОДНАЖДЫ ОБЪЕКТЫ ОБНАРУЖИЛИ НЕЧТО,
+                ЧТО ВЫГЛЯДЕЛО СОВЕРШЕННО ОБЫЧНО.
+            </p>
+
+            <p>
+                НО ВОЗНИК ВОПРОС,
+                КОТОРЫЙ ПОЧЕМУ-ТО СТАЛ ВАШЕЙ ЛЮБИМОЙ ФРАЗОЙ.
+            </p>
+
+            <p>
+                ОНА НАЧИНАЕТСЯ С СОМНЕНИЯ,
+                А ЗАКАНЧИВАЕТСЯ ПРИНАДЛЕЖНОСТЬЮ.
+            </p>
+
+            <input id="houseAnswer" placeholder="ВОССТАНОВИТЕ ФРАЗУ">
+
+            <button id="houseCheck">ПРОВЕРИТЬ</button>
+
+            <p id="houseError"></p>
+        `;
+
+        document.getElementById("houseCheck").addEventListener("click", function() {
+
+            const value = document.getElementById("houseAnswer")
+                .value.trim().toLowerCase()
+                .replace(/[?!.]/g, "")
+                .replace(/\s+/g, " ");
+
+            if (value !== "а может это его дом") {
+
+                document.getElementById("houseError").textContent =
+                    "ФРАЗА НЕ СОВПАДАЕТ. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+
+                return;
+            }
+
+            showEndingSequence();
+        });
+    }
+
+
+    /* -------------------------
+       ПЕЧАТЬ ТЕКСТА ПО БУКВАМ
+    ------------------------- */
+
+    function typeText(element, text, speed, callback) {
+
+        let index = 0;
+
+        element.textContent = "";
+
+        const timer = setInterval(function() {
+
+            element.textContent += text[index];
+            index++;
+
+            if (index >= text.length) {
+
+                clearInterval(timer);
+
+                if (callback) {
+                    callback();
+                }
+            }
+
+        }, speed);
+    }
+
+
+    /* -------------------------
+       ЛОЖНАЯ КОНЦОВКА
+    ------------------------- */
+
+    function showEndingSequence() {
+
+        secretFile.innerHTML = `
+            <h1>РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</h1>
+
+            <hr style="border-color:red;max-width:400px;">
+
+            <p>ВСЕ ФРАГМЕНТЫ ПАМЯТИ ВОССТАНОВЛЕНЫ.</p>
+            <p>ОБЪЕКТ №013 УСПЕШНО ИДЕНТИФИЦИРОВАН.</p>
+
+            <br><br>
+
+            <h2>СПАСИБО ЗА СОТРУДНИЧЕСТВО.</h2>
+
+            <p style="margin-top:60px;color:#550000;">
+                СЕАНС ЗАВЕРШЁН.
+            </p>
+
+            <p style="margin-top:30px;color:#222;">
+                Можете закрыть эту страницу.
+            </p>
+        `;
+
+        setTimeout(function() {
+
+            secretFile.innerHTML = `
+                <h1 style="color:red;">ОШИБКА</h1>
+
+                <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
+
+                <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
+
+                <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
+
+                <p id="secretMessage" style="margin-top:60px;"></p>
+            `;
+
+            setTimeout(function() {
+
+                typeText(
+                    document.getElementById("secretMessage"),
+                    "ты ведь понимаешь, что это не просто игра?",
+                    150,
+                    function() {
+                        setTimeout(showQuestion, 3500);
+                    }
+                );
+
+            }, 2500);
+
+        }, 3000);
+    }
+
+
+    /* -------------------------
+       ВОПРОСЫ НЕИЗВЕСТНОГО
+    ------------------------- */
+
+    const questions = [
+        {
+            text: "Как ты узнал о сайте?",
+            answers: [
+                "Случайно наткнулся.",
+                "Мне друг показал."
+            ]
+        },
+        {
+            text: "Ты продолжил бы поиски, если бы знал, что найдёшь?",
+            answers: [
+                "Да. Я хотел узнать правду.",
+                "Нет. Я бы никогда сюда не полез."
+            ]
+        },
+        {
+            text: "Ты готов узнать, что произошло на самом деле?",
+            answers: [
+                "Да. Рассказывай.",
+                "Сначала объясни, кто ты."
+            ]
+        }
+    ];
+
+
+    function showQuestion() {
+
+        secretFile.innerHTML = `
+            <div style="
+                min-height:80vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                padding:25px;
+            ">
+
+                <p style="color:#555;font-size:12px;">
+                    НЕИЗВЕСТНЫЙ
+                </p>
+
+                <h2 id="dialogueText" style="
+                    color:#ddd;
+                    max-width:550px;
+                    line-height:1.7;
+                    min-height:100px;
+                "></h2>
+
+                <div id="dialogueAnswers" style="
+                    display:flex;
+                    flex-direction:column;
+                    width:100%;
+                    max-width:400px;
+                    margin-top:25px;
+                "></div>
+
+            </div>
+        `;
+
+        const question = questions[currentQuestion];
+
+        typeText(
+            document.getElementById("dialogueText"),
+            question.text,
+            65,
+            function() {
+
+                setTimeout(function() {
+
+                    const answersContainer =
+                        document.getElementById("dialogueAnswers");
+
+                    question.answers.forEach(function(answerText) {
+
+                        const button = document.createElement("button");
+
+                        button.textContent = answerText;
+                        button.style.width = "100%";
+                        button.style.margin = "8px 0";
+
+                        button.addEventListener("click", function() {
+
+                            currentQuestion++;
+
+                            if (currentQuestion < questions.length) {
+                                showQuestion();
+                            } else {
+                                unlockSounds();
+                                showFinalPhrase();
+                            }
+
+                        });
+
+                        answersContainer.appendChild(button);
                     });
 
-                    document.getElementById("questionAnswers")
-                        .appendChild(button);
-                });
-            }, 700);
-        }
-    );
-}
+                }, 1000);
+            }
+        );
+    }
 
-/* -------------------------
-   ФИНАЛЬНАЯ ФРАЗА
-------------------------- */
 
-function showFinalPhrase() {
-    file.innerHTML = `
-        <h2>НЕИЗВЕСТНЫЙ</h2>
-        <p id="finalText"></p>
-    `;
+    /* -------------------------
+       ПОСЛЕДНЯЯ ФРАЗА
+    ------------------------- */
 
-    typeText(
-        document.getElementById("finalText"),
-        "Тогда нам пора поговорить лично.",
-        55,
-        () => {
-            setTimeout(() => {
-                file.style.background = "black";
+    function showFinalPhrase() {
 
-                file.innerHTML = `
-                    <div style="
-                        min-height: 330px;
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        justify-content: center;
-                        text-align: center;
-                    ">
-                        <h2 class="red">СВЯЗЬ ПРЕРВАНА</h2>
-                        <p>ЗАМОК ЗАКРЫТ</p>
-                        <p class="small">SESSION: 013-UNKNOWN</p>
-                    </div>
-                `;
+        secretFile.innerHTML = `
+            <div style="
+                min-height:80vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                padding:25px;
+            ">
+                <p style="color:#555;font-size:12px;">
+                    НЕИЗВЕСТНЫЙ
+                </p>
 
-                playSound("walking");
+                <h2 id="finalText" style="color:#ddd;"></h2>
+            </div>
+        `;
 
-                setTimeout(showRoomScene, 4500);
-            }, 1800);
-        }
-    );
-}
+        typeText(
+            document.getElementById("finalText"),
+            "Тогда нам пора поговорить лично.",
+            85,
+            function() {
 
-/* -------------------------
-   КОМНАТА
-------------------------- */
+                setTimeout(function() {
 
-function showRoomScene() {
-    document.getElementById("investigation").classList.remove("active");
+                    secretFile.style.background = "black";
 
-    const room = document.getElementById("room");
-    const roomText = document.getElementById("roomText");
+                    secretFile.innerHTML = `
+                        <div style="
+                            min-height:80vh;
+                            display:flex;
+                            flex-direction:column;
+                            justify-content:center;
+                            align-items:center;
+                        ">
+                            <h1 style="color:#777;">
+                                СВЯЗЬ ПРЕРВАНА
+                            </h1>
 
-    room.style.display = "flex";
+                            <p style="color:#555;">...</p>
 
-    roomText.textContent = "Ты находишься в комнате.";
+                            <p style="color:#a00000;">
+                                ЗАМОК ЗАКРЫТ
+                            </p>
+                        </div>
+                    `;
 
-    playSound("scary");
+                    playSound("walking");
 
-    setTimeout(() => {
-        playSound("heartbeat", true);
-    }, 1500);
+                    setTimeout(function() {
+                        showRoomScene();
+                    }, 4500);
 
-    setTimeout(() => {
-        playSound("door");
-        roomText.textContent = "ЗАМОК ЩЁЛКНУЛ.";
-    }, 5000);
+                }, 1800);
+            }
+        );
+    }
 
-    setTimeout(() => {
-        playSound("humming", true);
-        roomText.textContent = "ТЫ СЛЫШИШЬ ЭТО?";
-    }, 8000);
 
-    setTimeout(() => {
-        stopSound("walking");
-        playSound("running");
-        roomText.textContent = "КТО-ТО БЕЖИТ.";
-    }, 14000);
+    /* -------------------------
+       КОМНАТА
+    ------------------------- */
 
-    setTimeout(() => {
-        stopSound("running");
-        stopSound("humming");
-        playSound("slam");
-        roomText.textContent = "ЗАМОК ЗАКРЫТ.";
-    }, 18000);
+    function showRoomScene() {
 
-    setTimeout(() => {
-        stopSound("heartbeat");
-        roomText.textContent = "ОН УЖЕ ЗДЕСЬ.";
-    }, 22000);
-}
+        const room = document.getElementById("roomScene");
+        const roomText = document.getElementById("roomText");
+
+        secretFile.style.display = "none";
+        room.style.display = "flex";
+
+        roomText.textContent = "...";
+
+        playSound("scary");
+
+        setTimeout(function() {
+            playSound("heartbeat", true);
+        }, 1500);
+
+        // ЗАМОК ЩЁЛКАЕТ
+
+        setTimeout(function() {
+
+            playSound("door");
+            roomText.textContent = "ЗАМОК ЩЁЛКНУЛ.";
+
+        }, 5000);
+
+
+        // НАПЕВАНИЕ ДЕВОЧКИ
+
+        setTimeout(function() {
+
+            playSound("humming", true);
+            roomText.textContent = "ТЫ СЛЫШИШЬ ЭТО?";
+
+        }, 8000);
+
+
+        // БЕГ
+
+        setTimeout(function() {
+
+            stopSound("walking");
+            playSound("running");
+
+            roomText.textContent = "КТО-ТО БЕЖИТ.";
+
+        }, 14000);
+
+
+        // ГРОМКИЙ ХЛОПОК ДВЕРИ
+
+        setTimeout(function() {
+
+            stopSound("running");
+            stopSound("humming");
+
+            playSound("slam");
+
+            roomText.textContent = "ЗАМОК ЗАКРЫТ.";
+
+        }, 18000);
+
+
+        // ПОСЛЕДНЯЯ ФРАЗА
+
+        setTimeout(function() {
+
+            stopSound("heartbeat");
+
+            roomText.textContent = "ОН УЖЕ ЗДЕСЬ.";
+
+        }, 22000);
+    }
+
+});
 </script>
 
 </body>
 </html>
+
+ 
