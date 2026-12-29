@@ -48,7 +48,6 @@ button {
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
-
 }
 
 input {
@@ -77,6 +76,7 @@ input {
     color: #333;
     font-size: 10px;
 }
+
 #screamer {
     position: fixed;
     inset: 0;
@@ -112,6 +112,7 @@ input {
     50% { transform: translateX(3px); }
     100% { transform: translateX(-3px); }
 }
+
 #screamer {
     position: fixed;
     inset: 0;
@@ -143,18 +144,17 @@ input {
     50% { opacity: 0.8; }
     100% { opacity: 0.1; }
 }
+
 #investigation:not(.hidden) {
     position: fixed;
     inset: 0;
     width: 100%;
     min-height: 100vh;
     box-sizing: border-box;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     text-align: center;
     padding: 25px;
 }
@@ -213,10 +213,12 @@ input {
 </div>
 
 </div>
+
 <div id="screamer" class="hidden">
     <div class="noise"></div>
-    
-</div><div id="investigation" class="hidden">
+</div>
+
+<div id="investigation" class="hidden">
     <h1>СОЕДИНЕНИЕ ВОССТАНОВЛЕНО</h1>
 
     <p>НЕИЗВЕСТНЫЙ ПОЛЬЗОВАТЕЛЬ ПЫТАЕТСЯ УСТАНОВИТЬ СВЯЗЬ...</p>
@@ -230,176 +232,694 @@ input {
 
     <button id="investigationNext">ПРОДОЛЖИТЬ</button>
 </div>
+
 <script>
 const startScreen = document.getElementById("start");
 const genderScreen = document.getElementById("gender");
 const captchaScreen = document.getElementById("captcha");
 const confirmedScreen = document.getElementById("confirmed");
+const screamerScreen = document.getElementById("screamer");
+const investigationScreen = document.getElementById("investigation");
 
-const answer = document.getElementById("answer");
-const error = document.getElementById("error");
-function playScreamerSound() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
+const answerInput = document.getElementById("answer");
+const errorMessage = document.getElementById("error");
 
-    const ctx = new Audio();
-    const oscillator = ctx.createOscillator();
-    const volume = ctx.createGain();
-
-    oscillator.type = "sawtooth";
-    oscillator.frequency.setValueAtTime(180, ctx.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1);
-
-    volume.gain.setValueAtTime(0.0001, ctx.currentTime);
-    volume.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
-    volume.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
-
-    oscillator.connect(volume);
-    volume.connect(ctx.destination);
-
-    oscillator.start();
-    oscillator.stop(ctx.currentTime + 1.2);
-    oscillator.onended = () => ctx.close();
-}
-let step = 1;
+let captchaStep = 1;
 
 function showScreen(screen) {
-    startScreen.classList.add("hidden");
-    genderScreen.classList.add("hidden");
-    captchaScreen.classList.add("hidden");
-    confirmedScreen.classList.add("hidden");
+    [
+        startScreen,
+        genderScreen,
+        captchaScreen,
+        confirmedScreen,
+        screamerScreen,
+        investigationScreen
+    ].forEach(function(item) {
+        item.classList.add("hidden");
+    });
 
-   document.getElementById("screamer").classList.add("hidden");
-document.getElementById("investigation").classList.add("hidden"); screen.classList.remove("hidden");
+    screen.classList.remove("hidden");
 }
+
+
+// ПЕРВАЯ КНОПКА
 
 document.getElementById("open").addEventListener("click", function() {
     showScreen(genderScreen);
 });
 
-document.getElementById("male").onclick = function() {
+
+// ВЫБОР ПОЛА
+
+document.getElementById("male").addEventListener("click", function() {
     showScreen(captchaScreen);
-};
+});
 
-document.getElementById("female").onclick = function() {
-    document.getElementById("genderMessage").textContent =
-        "ТЫ ЧЁ ИШАК?";
-};
+document.getElementById("female").addEventListener("click", function() {
+    document.getElementById("genderMessage").textContent = "ТЫ ЧЁ ИШАК?";
+});
 
-document.getElementById("confirm").onclick = function() {
-    const value = answer.value.trim();
 
-    if (step === 1) {
-        if (value !=="26.05.2013"){
-            error.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
+// CAPTCHA
+
+document.getElementById("confirm").addEventListener("click", function() {
+    const value = answerInput.value.trim();
+
+    if (captchaStep === 1) {
+        if (value !== "Я") {
+            errorMessage.textContent = "ОШИБКА. ДАННЫЕ НЕ СОВПАДАЮТ.";
             return;
         }
 
-        step = 2;
+        captchaStep = 2;
+
         document.getElementById("question").textContent =
             "А ТЕПЕРЬ МОЮ ДАТУ РОЖДЕНИЯ";
 
-        answer.value = "";
-        error.textContent = "";
-        answer.focus();
-        return;
-    }
-
-    if (step === 2) {
-        if (value !=="12.08.2014"){
-            error.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+    } else if (captchaStep === 2) {
+        if (value !== "Я") {
+            errorMessage.textContent = "НЕВЕРНО. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
             return;
         }
 
-        step = 3;
+        captchaStep = 3;
+
         document.getElementById("question").textContent =
             "А ТЕПЕРЬ ДАТУ РОЖДЕНИЯ КИРЫ";
-document.getElementById("hint").classList.remove("hidden");
 
-        answer.value = "";
-        error.textContent = "";
-        answer.focus();
-        return;
-    }
+        document.getElementById("hint").classList.remove("hidden");
 
-    if (step === 3) {
+    } else {
         if (value === "") {
-            error.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
+            errorMessage.textContent = "ВВЕДИТЕ ХОТЬ ЧТО-НИБУДЬ.";
             return;
         }
 
         showScreen(confirmedScreen);
-    }
-};
-document.getElementById("continue").onclick = function() {
-    showScreen(document.getElementById("screamer"));
-
-    setTimeout(function() {
-        showScreen(document.getElementById("investigation"));
-    }, 2500);
-};
-function playScreamerSound() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
-
-    const ctx = new Aud
-    ctx.resume();
-
-    const master = ctx.createGain();
-    master.gain.value = 0.16;
-    master.connect(ctx.destination);
-
-    // низкий удар
-    const bass = ctx.createOscillator();
-    const bassGain = ctx.createGain();
-
-    bass.type = "sine";
-    bass.frequency.setValueAtTime(110, ctx.currentTime);
-    bass.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.8);
-
-    bassGain.gain.setValueAtTime(0.8, ctx.currentTime);
-    bassGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-
-    bass.connect(bassGain);
-    bassGain.connect(master);
-
-    // металлический скрежет
-    const metal = ctx.createOscillator();
-    const metalGain = ctx.createGain();
-
-    metal.type = "sawtooth";
-    metal.frequency.setValueAtTime(1200, ctx.currentTime);
-    metal.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.7);
-
-    metalGain.gain.setValueAtTime(0.35, ctx.currentTime);
-    metalGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-
-    metal.connect(metalGain);
-    metalGain.connect(master);
-
-    bass.start();
-    metal.start();
-
-    bass.stop(ctx.currentTime + 0.9);
-    metal.stop(ctx.currentTime + 0.7);
-
-    setTimeout(() => ctx.close(), 1200);
-}
-  document.getElementById("investigationNext").onclick = async function() {
-    if (!("Notification" in window)) {
-        alert("УВЕДОМЛЕНИЯ НЕ ПОДДЕРЖИВАЮТСЯ");
         return;
     }
 
-    const permission = await Notification.requestPermission();
+    answerInput.value = "";
+    errorMessage.textContent = "";
+    answerInput.focus();
+});
 
-    if (permission === "granted") {
-        new Notification("НЕИЗВЕСТНЫЙ НОМЕР", {
-            body: "он уже знает, что ты открыл досье."
+
+// ПЕРЕХОД К СКРИМЕРУ
+
+document.getElementById("continue").addEventListener("click", function() {
+    showScreen(screamerScreen);
+
+    setTimeout(function() {
+        showScreen(investigationScreen);
+    }, 2500);
+});
+
+
+// УВЕДОМЛЕНИЕ
+
+function sendNotification() {
+    if (!("Notification" in window)) return;
+
+    Notification.requestPermission().then(function(permission) {
+        if (permission === "granted" && navigator.serviceWorker) {
+            navigator.serviceWorker.ready.then(function(registration) {
+                registration.showNotification("НЕИЗВЕСТНЫЙ НОМЕР", {
+                    body: "он уже знает, что ты открыл досье."
+                });
+            });
+        }
+    });
+}
+
+
+// НАЧАЛО РАССЛЕДОВАНИЯ
+
+document.getElementById("investigationNext").addEventListener("click", function() {
+
+    investigationScreen.classList.add("hidden");
+
+    const file = document.createElement("div");
+    file.id = "secretFile";
+
+    file.style.position = "fixed";
+    file.style.inset = "0";
+    file.style.height = "100dvh";
+    file.style.maxHeight = "100dvh";
+    file.style.overflowY = "auto";
+    file.style.overflowX = "hidden";
+    file.style.touchAction = "pan-y";
+    file.style.boxSizing = "border-box";
+    file.style.webkitOverflowScrolling = "touch";
+    file.style.padding = "40px 20px 60px";
+    file.style.background = "black";
+    file.style.color = "#d00000";
+    file.style.fontFamily = '"Courier New", monospace';
+    file.style.textAlign = "center";
+    file.style.zIndex = "10000";
+
+    document.body.appendChild(file);
+    document.body.style.overflow = "hidden";
+
+
+    // ПЕРВАЯ ЗАГАДКА
+
+    file.innerHTML = `
+        <h1>ОБНАРУЖЕН ФАЙЛ</h1>
+        <p>НАЙДЕН ЗАШИФРОВАННЫЙ ОБЪЕКТ №013</p>
+        <p>ИМЯ ФАЙЛА: WHO_IS_013.dat</p>
+        <p>ДОСТУП ЗАБЛОКИРОВАН</p>
+        <p>ЧТОБЫ ОТКРЫТЬ ФАЙЛ, РЕШИ ЗАГАДКУ:</p>
+
+        <h2>
+            В АРХИВЕ ОБНАРУЖЕНО МЕСТО, КОТОРОЕ НЕ ОТМЕЧЕНО НИ НА ОДНОЙ КАРТЕ.<br><br>
+
+            ЕГО СУЩЕСТВОВАНИЕ ПОДТВЕРЖДАЮТ ЛИШЬ ПОВТОРЯЮЩИЕСЯ ВИЗИТЫ ДВУХ ОБЪЕКТОВ.<br><br>
+
+            ЗДЕСЬ ВРЕМЯ ИЗМЕРЯЕТСЯ НЕ ЧАСАМИ, А ПАРТИЯМИ.<br><br>
+
+            НЕКОТОРЫЕ СОБЫТИЯ ОСТАЛИСЬ ЗА ПРЕДЕЛАМИ ПРОТОКОЛА.<br><br>
+
+            ОДИН ИЗ ОБЪЕКТОВ ОДНАЖДЫ ПОПЫТАЛСЯ ИЗМЕНИТЬ АТМОСФЕРУ ЗАВЕДЕНИЯ, ИСПОЛЬЗУЯ НАПИТОК, КОТОРЫЙ НЕ ДОЛЖЕН БЫЛ ВЫЗЫВАТЬ ПОДОБНЫХ ПОСЛЕДСТВИЙ.<br><br>
+
+            УКАЖИТЕ КОДОВОЕ НАЗВАНИЕ МЕСТА.
+        </h2>
+
+        <input id="secretAnswer" placeholder="ВВЕДИ ОТВЕТ">
+        <button id="checkSecret">РАСШИФРОВАТЬ</button>
+        <p id="secretError"></p>
+    `;
+
+
+    document.getElementById("checkSecret").addEventListener("click", function() {
+
+        const secretAnswer = document.getElementById("secretAnswer")
+            .value.trim().toLowerCase();
+
+        if (secretAnswer !== "отель") {
+            document.getElementById("secretError").textContent =
+                "ОШИБКА. НЕВЕРНЫЙ КЛЮЧ.";
+            return;
+        }
+
+
+        // АНИМАЦИЯ РАСШИФРОВКИ
+
+        file.innerHTML = `
+            <h1 id="decryptTitle">КЛЮЧ ПРИНЯТ</h1>
+            <p>ЗАПУСК РАСШИФРОВКИ...</p>
+
+            <div style="width:85%;max-width:400px;height:12px;border:1px solid red;margin:35px auto 15px;">
+                <div id="progressBar" style="width:0%;height:100%;background:red;transition:width 0.05s linear;"></div>
+            </div>
+
+            <p id="progressText">0%</p>
+            <p id="decryptStatus">ПОДКЛЮЧЕНИЕ К АРХИВУ...</p>
+        `;
+
+        let progress = 0;
+
+        const loading = setInterval(function() {
+
+            progress++;
+
+            document.getElementById("progressBar").style.width =
+                progress + "%";
+
+            document.getElementById("progressText").textContent =
+                progress + "%";
+
+            if (progress === 30) {
+                document.getElementById("decryptStatus").textContent =
+                    "ПОИСК ЗАПИСЕЙ...";
+            }
+
+            if (progress === 65) {
+                document.getElementById("decryptStatus").textContent =
+                    "ОБНАРУЖЕН НЕИЗВЕСТНЫЙ ОБЪЕКТ...";
+            }
+
+            if (progress === 90) {
+                document.getElementById("decryptStatus").textContent =
+                    "ЗАВЕРШЕНИЕ РАСШИФРОВКИ...";
+            }
+
+            if (progress >= 100) {
+
+                clearInterval(loading);
+
+                setTimeout(function() {
+
+                    file.style.background = "#650000";
+
+                    setTimeout(function() {
+                        file.style.background = "black";
+                        showSubjectFile();
+                    }, 250);
+
+                }, 500);
+            }
+
+        }, 35);
+    });
+
+
+    // SUBJECT_013.log
+
+    function showSubjectFile() {
+
+        file.innerHTML = `
+            <h1>SUBJECT_013.log</h1>
+            <p>ЗАПИСЬ УСПЕШНО РАСШИФРОВАНА</p>
+
+            <hr style="border-color:#850000;margin:30px auto;max-width:400px;">
+
+            <p>ОБЪЕКТ №013 ИДЕНТИФИЦИРОВАН.</p>
+            <p>НАБЛЮДЕНИЕ ПРОДОЛЖАЕТСЯ.</p>
+
+            <h2 style="margin-top:45px;">
+                НО ЕСТЬ ОДНА ПРОБЛЕМА...
+            </h2>
+
+            <p>ОБЪЕКТ ЗНАЕТ СЛИШКОМ МНОГО.</p>
+
+            <p style="margin-top:50px;color:#550000;">
+                ОБНАРУЖЕН ДОПОЛНИТЕЛЬНЫЙ ФАЙЛ
+            </p>
+
+            <button id="nextFile">
+                ОТКРЫТЬ MEMORY_013.enc
+            </button>
+        `;
+
+        document.getElementById("nextFile").addEventListener(
+            "click",
+            showMemoryFile
+        );
+    }
+
+
+    // MEMORY_013.enc
+
+    function showMemoryFile() {
+
+        file.innerHTML = `
+            <h1>MEMORY_013.enc</h1>
+            <p>ЗАПУСК ПОВРЕЖДЁННОГО ФАЙЛА...</p>
+
+            <hr style="border-color:red;max-width:400px;">
+
+            <h2>ФРАГМЕНТ ПОВРЕЖДЁН</h2>
+
+            <p>
+                ОДНАЖДЫ ОДИН ИЗ ОБЪЕКТОВ ПРОИЗНЁС ФРАЗУ,
+                КОТОРАЯ НЕ ИМЕЛА НИКАКОГО СМЫСЛА.
+            </p>
+
+            <p>
+                В НЕЙ БЫЛО ДЕЙСТВУЮЩЕЕ ЛИЦО,
+                ОБЫЧНЫЙ ОБЪЕКТ И ДЕЙСТВИЕ,
+                КОТОРОЕ ДОЛЖНО БЫЛО ПРОИЗОЙТИ ПОЗЖЕ.
+            </p>
+
+            <p>ЗАПИСЬ СОХРАНИЛА ТОЛЬКО ПОСЛЕДСТВИЕ.</p>
+
+            <p>«...»</p>
+
+            <h2>ВОПРОС: КАКАЯ ФРАЗА БЫЛА ПРОИЗНЕСЕНА?</h2>
+
+            <input id="memoryAnswer" placeholder="ВВЕДИ СЛОВО">
+
+            <button id="memoryCheck">ВОССТАНОВИТЬ</button>
+
+            <p id="memoryError"></p>
+        `;
+
+        document.getElementById("memoryCheck").addEventListener("click", function() {
+
+            const value = document.getElementById("memoryAnswer")
+                .value.trim().toLowerCase();
+
+            if (value !== "пшик пшик подмышка") {
+
+                document.getElementById("memoryError").textContent =
+                    "ОШИБКА. ФРАГМЕНТ НЕ СОВПАДАЕТ.";
+
+                return;
+            }
+
+            showHouseRiddle();
         });
     }
-};
-</script>
 
+
+    // ЗАГАДКА №003
+
+    function showHouseRiddle() {
+
+        file.innerHTML = `
+            <h1>ФРАГМЕНТ ВОССТАНОВЛЕН</h1>
+
+            <p>ПАМЯТЬ ОБЪЕКТА №013 ПОДТВЕРЖДЕНА.</p>
+
+            <hr style="border-color:red;max-width:400px;margin:30px auto;">
+
+            <p>ОБНАРУЖЕНА НОВАЯ ЗАПИСЬ.</p>
+            <p>КАТЕГОРИЯ: НЕИЗВЕСТНОЕ МЕСТО</p>
+
+            <h2>ЗАГАДКА №003</h2>
+
+            <p>
+                ОДНАЖДЫ ОБЪЕКТЫ ОБНАРУЖИЛИ НЕЧТО,
+                ЧТО ВЫГЛЯДЕЛО СОВЕРШЕННО ОБЫЧНО.
+            </p>
+
+            <p>
+                НО ВОЗНИК ВОПРОС,
+                КОТОРЫЙ ПОЧЕМУ-ТО СТАЛ ВАШЕЙ ЛЮБИМОЙ ФРАЗОЙ.
+            </p>
+
+            <p>
+                ОНА НАЧИНАЕТСЯ С СОМНЕНИЯ,
+                А ЗАКАНЧИВАЕТСЯ ПРИНАДЛЕЖНОСТЬЮ.
+            </p>
+
+            <input id="houseAnswer" placeholder="ВОССТАНОВИТЕ ФРАЗУ">
+
+            <button id="houseCheck">ПРОВЕРИТЬ</button>
+
+            <p id="houseError"></p>
+        `;
+
+        document.getElementById("houseCheck").addEventListener("click", function() {
+
+            const value = document.getElementById("houseAnswer")
+                .value.trim().toLowerCase()
+                .replace(/[?!.]/g, "")
+                .replace(/\s+/g, " ");
+
+            if (value !== "а может это его дом") {
+
+                document.getElementById("houseError").textContent =
+                    "ФРАЗА НЕ СОВПАДАЕТ. ПОПРОБУЙТЕ ЕЩЁ РАЗ.";
+
+                return;
+            }
+
+            showEndingSequence();
+        });
+    }
+
+
+    // ПЕЧАТЬ ТЕКСТА ПО БУКВАМ
+
+    function typeText(element, text, speed, callback) {
+
+        let index = 0;
+
+        element.textContent = "";
+
+        const timer = setInterval(function() {
+
+            element.textContent += text[index];
+            index++;
+
+            if (index >= text.length) {
+
+                clearInterval(timer);
+
+                if (callback) {
+                    callback();
+                }
+            }
+
+        }, speed);
+    }
+
+
+    // ЛОЖНАЯ КОНЦОВКА
+
+    function showEndingSequence() {
+
+        file.innerHTML = `
+            <h1>РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</h1>
+
+            <hr style="border-color:red;max-width:400px;">
+
+            <p>ВСЕ ФРАГМЕНТЫ ПАМЯТИ ВОССТАНОВЛЕНЫ.</p>
+            <p>ОБЪЕКТ №013 УСПЕШНО ИДЕНТИФИЦИРОВАН.</p>
+
+            <br><br>
+
+            <h2>СПАСИБО ЗА СОТРУДНИЧЕСТВО.</h2>
+
+            <p style="margin-top:60px;color:#550000;">
+                СЕАНС ЗАВЕРШЁН.
+            </p>
+
+            <p style="margin-top:30px;color:#222;">
+                Можете закрыть эту страницу.
+            </p>
+        `;
+
+        setTimeout(function() {
+
+            file.innerHTML = `
+                <h1 style="color:red;">ОШИБКА</h1>
+
+                <p>ПОПЫТКА ЗАВЕРШИТЬ СЕАНС ОТКЛОНЕНА.</p>
+
+                <h2>ВЫХОД ИЗ СИСТЕМЫ НЕВОЗМОЖЕН.</h2>
+
+                <p>ОБЪЕКТ №013 ВСЁ ЕЩЁ НАХОДИТСЯ ВНУТРИ.</p>
+
+                <p id="secretMessage" style="margin-top:60px;"></p>
+            `;
+
+            setTimeout(function() {
+
+                typeText(
+                    document.getElementById("secretMessage"),
+                    "ты ведь понимаешь, что это не просто игра?",
+                    150,
+                    function() {
+
+                        // ПОСЛЕ ПЕЧАТИ ФРАЗЫ ЖДЁМ 2 СЕКУНДЫ
+
+                        setTimeout(showQuestion, 3500);
+                    }
+                );
+
+            }, 2500);
+
+        }, 3000);
+    }
+
+
+    // ВОПРОСЫ НЕИЗВЕСТНОГО
+
+    const questions = [
+        {
+            text: "Как ты узнал о сайте?",
+            answers: [
+                "Случайно наткнулся.",
+                "Мне друг показал."
+            ]
+        },
+        {
+            text: "Ты продолжил бы поиски, если бы знал, что найдёшь?",
+            answers: [
+                "Да. Я хотел узнать правду.",
+                "Нет. Я бы никогда сюда не полез."
+            ]
+        },
+        {
+            text: "Ты готов узнать, что произошло на самом деле?",
+            answers: [
+                "Да. Рассказывай.",
+                "Сначала объясни, кто ты."
+            ]
+        }
+    ];
+
+    let currentQuestion = 0;
+    let transitionAudioContext = null;
+
+function prepareTransitionAudio() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    try {
+        transitionAudioContext = new AudioContext();
+        transitionAudioContext.resume();
+    } catch (e) {
+        transitionAudioContext = null;
+    }
+}
+
+function playDoorSound() {
+    if (!transitionAudioContext) return;
+
+    const ctx = transitionAudioContext;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(85, ctx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(28, ctx.currentTime + 0.7);
+
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.9);
+}
+
+
+    function showQuestion() {
+
+        file.innerHTML = `
+            <div style="
+                min-height:80vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                padding:25px;
+            ">
+
+                <p style="color:#555;font-size:12px;">
+                    НЕИЗВЕСТНЫЙ
+                </p>
+
+                <h2 id="dialogueText" style="
+                    color:#ddd;
+                    max-width:550px;
+                    line-height:1.7;
+                    min-height:100px;
+                "></h2>
+
+                <div id="dialogueAnswers" style="
+                    display:flex;
+                    flex-direction:column;
+                    width:100%;
+                    max-width:400px;
+                    margin-top:25px;
+                "></div>
+
+            </div>
+        `;
+
+        const question = questions[currentQuestion];
+
+        // СНАЧАЛА ПЕЧАТАЕМ ВОПРОС
+
+        typeText(
+            document.getElementById("dialogueText"),
+            question.text,
+            65,
+            function() {
+
+                // ПОСЛЕ ПЕЧАТИ ЖДЁМ 1 СЕКУНДУ
+
+                setTimeout(function() {
+
+                    const answersContainer =
+                        document.getElementById("dialogueAnswers");
+
+                    question.answers.forEach(function(answerText) {
+
+                        const button = document.createElement("button");
+
+                        button.textContent = answerText;
+                        button.style.width = "100%";
+                        button.style.margin = "8px 0";
+
+                        button.addEventListener("click", function() {
+
+                            currentQuestion++;
+
+                            if (currentQuestion < questions.length) {
+                                showQuestion();
+                            } else {
+    prepareTransitionAudio();
+    showFinalPhrase();
+}
+                        });
+
+                        answersContainer.appendChild(button);
+                    });
+
+                }, 1000);
+            }
+        );
+    }
+
+
+  // ПОСЛЕДНЯЯ ФРАЗА
+
+function showFinalPhrase() {
+
+    file.innerHTML = `
+        <div style="
+            min-height:80vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:25px;
+        ">
+            <p style="color:#555;font-size:12px;">
+                НЕИЗВЕСТНЫЙ
+            </p>
+            <h2 id="finalText" style="color:#ddd;"></h2>
+        </div>
+    `;
+
+    typeText(
+        document.getElementById("finalText"),
+        "Тогда нам пора поговорить лично.",
+        85,
+        function() {
+            setTimeout(function() {
+
+                file.style.background = "black";
+                file.innerHTML = `
+                    <div style="
+                        min-height:80vh;
+                        display:flex;
+                        flex-direction:column;
+                        justify-content:center;
+                        align-items:center;
+                    ">
+                        <h1 style="color:#777;">
+                            СВЯЗЬ ПРЕРВАНА
+                        </h1>
+                        <p style="color:#555;">...</p>
+                        <p style="color:#a00000;">
+                            ЗАМОК ЗАКРЫТ
+                        </p>
+                    </div>
+                `;
+
+                setTimeout(function() {
+                    playDoorSound();
+                    showRoomScene();
+                }, 2500);
+
+            }, 1800);
+        }
+    );
+}
+
+});
+
+</script>
 </body>
 </html>
